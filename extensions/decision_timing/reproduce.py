@@ -80,6 +80,7 @@ def main(repo,out):
     valid = d.final_status.eq('validated').to_numpy() & np.isfinite(d.final_price.to_numpy())
     matched = GRID.isin(pred['default'].index)
     weights = {b:bootstrap_weights(b) for b in (7,14)}
+    calendar_months = GRID.strftime('%Y-%m')
     cohorts, curves, monthly, fixed, fixed_intervals, bounds, first_records, exclusions = [],[],[],[],[],[],[],[]
     for lag in (0,1):
         last = 14-lag
@@ -99,9 +100,15 @@ def main(repo,out):
                 trans = observed & ~persistent[select]
                 late = trans & (first>=10)
                 n,nt = len(ix),int(trans.sum())
+                if threshold == 100:
+                    transient_days = daily_counts(ix, trans)
+                    transient_denominators = {b:w@transient_days for b,w in weights.items()}
+                if cohort == 'matched':
+                    eligible_days = daily_counts(ix, np.ones(n,bool))
+                    eligible_denominators = {b:w@eligible_days for b,w in weights.items()}
                 cohorts.append(dict(lag=lag,cohort=cohort,threshold=threshold,n=n,events=int(observed.sum()),transient=nt,persistent=int((observed&~trans).sum()),transient_at10=int((trans&(first==10)).sum()),transient_open_ge10=int(late.sum()),transient_open_gt10=int((trans&(first>10)).sum())))
                 first_records.append(pd.DataFrame(dict(quarter=ix,lag=lag,cohort=cohort,threshold=threshold,first_bin=first,persistent=(observed&~trans).astype(int))).loc[observed])
-                months = ix.strftime('%Y-%m')
+                months = calendar_months[select]
                 for mo in sorted(set(months)):
                     use=months==mo
                     monthly.append(dict(lag=lag,cohort=cohort,threshold=threshold,month=mo,n=int(use.sum()),events=int((use&observed).sum()),transient=int((use&trans).sum()),open_ge10=int((use&trans&(first>=10)).sum()),open_gt10=int((use&trans&(first>10)).sum())))
@@ -113,7 +120,7 @@ def main(repo,out):
                         # Pointwise calendar-block uncertainty, conditional on archived histories.
                         if threshold==100:
                             for block,w in weights.items():
-                                den=w@daily_counts(ix,trans)
+                                den=transient_denominators[block]
                                 num=w@daily_counts(ix,mask)
                                 draws=num/den
                                 lo,hi=np.quantile(draws,[.025,.975])
@@ -134,13 +141,18 @@ def main(repo,out):
                                 delta=all_loss[comparator]-all_loss['t10f0']
                                 row=dict(lag=lag,threshold=threshold,ordering=order,variant=variant,comparator=comparator,n=n,estimate_per1000=1000*delta.mean())
                                 for block,w in weights.items():
-                                    den=w@daily_counts(ix,np.ones(n,bool))
+                                    den=eligible_denominators[block]
                                     draws=1000*(w@np.bincount((ix.normalize()-DAYS[0]).days.to_numpy(),weights=delta,minlength=len(DAYS)))/den
                                     lo,hi=np.quantile(draws,[.025,.975]);row[f'lo_block{block}']=lo;row[f'hi_block{block}']=hi
                                 fixed_intervals.append(row)
             # Marginal feasible first-event sets yield valid (potentially conservative)
             # full-calendar bounds. No imputation, interpolation, model or MAR assumption.
-            possibilities=[possible_first_bins(v,pr,threshold) for v,pr in zip(values,predecessor_pre)]
+            # A complete history has one first crossing. Enumerate alternative
+            # sign paths only where at least one required reading is missing.
+            known_first = first_events(values, predecessor_pre, threshold)
+            possibilities = [{int(first)} for first in known_first]
+            for j in np.flatnonzero(~complete_pre):
+                possibilities[j] = possible_first_bins(values[j], predecessor_pre[j], threshold)
             for order in ('score_first','event_first'):
                 for minute in (2,5,8,10,11,14):
                     early_possible=late_possible=late_required=early_required=0
@@ -170,8 +182,9 @@ def main(repo,out):
     original=pd.read_csv(repo/'extensions/scene_timing/results/levels.csv')
     test=frames['fixed_gates'].query('ordering=="score_first"')
     cols2=['lag','threshold','variant','arm']
+    original=original.set_index(cols2,verify_integrity=True)
     for key,x in test.set_index(cols2).iterrows():
-        y=original.set_index(cols2).loc[key]
+        y=original.loc[key]
         for field in ('n','events','persistent','blocked_persistent','blocked_transient','delivered_transient'):
             expected=int(x.events-x.transient) if field=='persistent' else int(x[field])
             assert expected==y[field],(key,field,expected,y[field])

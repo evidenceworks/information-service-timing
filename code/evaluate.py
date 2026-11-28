@@ -6,6 +6,7 @@ from exchanges import blocks, mask
 R=Path(__file__).resolve().parents[1]
 res=R/'results'
 D=pd.read_csv(R/'data/quarters.csv.gz',parse_dates=['quarter']).set_index('quarter')
+D_by_month={month: group for month,group in D.groupby(D.index.strftime('%Y-%m'))}
 def export(name,rows):
     pd.DataFrame(rows).to_csv(res/(name+'.csv'),index=False)
 
@@ -55,7 +56,7 @@ for file in sorted((R/'data').glob('d*_i*_f*.csv.gz')):
     if main:methods+=['compact_all','compact0','compact1','path6','mix00','mix10','mix01','mix11']
     for m,allrows in x.groupby('month'):
         g=allrows.dropna(subset=['loss']).copy()
-        grid=D[D.index.strftime('%Y-%m')==m]
+        grid=D_by_month[m]
         ledger.append(dict(scenario=spec,month=m,grid=len(grid),indications=len(allrows),no_indication=len(grid)-len(allrows),unscored=allrows.loss.isna().sum(),scorable=len(g),usable=g.usable.sum(),missing=(g.state=='missing').sum(),invalid=(~g.state.isin(['missing','valid'])).sum(),unusable_numeric=((g.state=='valid')&~g.usable).sum(),unknown_native=(~grid[f'status{h}'].isin(['dataissue','nonvalidated','notvalidated'])&grid[f'price{h}'].notna()).sum(),queries_near=allrows.query_near.sum(),queries_clock=allrows.query_clock.sum()))
         for method in methods:
             for cover in ([.5,.7,.9] if main else [.7]):

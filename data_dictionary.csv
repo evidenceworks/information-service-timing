@@ -1,5 +1,5 @@
 field,meaning,units,definition
-quarter,UTC quarter-hour start,UTC timestamp,Unique observation key; source periods stated in README
+quarter,UTC quarter-hour start,UTC timestamp,Unique observation key; source periods in data_dictionary.md
 short,Final validated SI is non-positive,0 or 1,Observed physical outcome; one for final SI ≤ 0
 loss,Absolute minute-8 price discrepancy,EUR/MWh,Absolute difference between minute-8 indication and validated settlement price
 month,UTC evaluation month,YYYY-MM,Derived from quarter key

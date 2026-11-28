@@ -25,7 +25,9 @@ def run(out):
         with zipfile.ZipFile(small,'w') as z:
             for p in [ROOT/'data/quarters.csv.gz',*(ROOT/'extensions/additional_comparators/product').glob('*_predictions.csv.gz')]:
                 z.write(p,'repository/information-service-timing/'+p.relative_to(ROOT).as_posix())
+        print('Progress: Category decisions and uncertainty intervals',flush=True)
         subprocess.run([sys.executable,str(OP/'TFSC_Evaluate_Action_Extension.py'),str(small),str(OP/'results'),str(out/'categories')],check=True)
+    print('Progress: Matched alert histories',flush=True)
     subprocess.run([sys.executable,str(SC/'replay.py'),str(out/'scenes')],check=True)
     result={'category_tables':same_tables(out/'categories',OP/'evaluation'),
             'scene_tables':same_tables(out/'scenes',SC/'results')}

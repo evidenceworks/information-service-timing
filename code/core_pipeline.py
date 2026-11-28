@@ -37,8 +37,16 @@ def execute(root,mode,output):
         scripts=['replay','evaluate_prior']
         if mode=='core': scripts+=['evaluate','evaluate_physical','evaluate_product','exchanges','stability','robustness','current_price_common','target_transport']
         scripts+=['scope_diagnostics','build_display_tables']
+        labels={'replay':'Earlier-price decisions','evaluate_prior':'Prior thresholds',
+                'evaluate':'Forecast vintages and information configurations',
+                'evaluate_physical':'Physical forecasts','evaluate_product':'Product forecasts',
+                'exchanges':'Information exchanges','stability':'Stability checks',
+                'robustness':'Resampling and subgroup checks',
+                'current_price_common':'Common-cohort price comparisons',
+                'target_transport':'Target comparisons','scope_diagnostics':'Scope checks',
+                'build_display_tables':'Earlier-price tables and figure data'}
         for script in scripts:
-            print('Running',script,flush=True)
+            print('Progress: '+labels[script],flush=True)
             subprocess.run([sys.executable,'-B',str(work/'code'/f'{script}.py')],cwd=work,env=env,check=True)
         names={n:n for n in PRIMARY+DISPLAY+DIAGNOSTICS}
         if mode=='core':

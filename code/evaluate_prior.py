@@ -1,9 +1,22 @@
 """Evaluate both earlier-threshold variants from the recorded scores and thresholds."""
 from pathlib import Path
+from functools import lru_cache
 import numpy as np,pandas as pd
 from exchanges import mask
 root=Path(__file__).resolve().parents[1]
 tags=['t8f0','t8f8','t8f10','t10f0','t10f8','t10f10']
+
+@lru_cache(maxsize=4)
+def bootstrap_weights(n):
+    # The seed, block length and draw count are shared by all paired contrasts.
+    rng=np.random.default_rng(74151)
+    starts=rng.integers(0,n,(12000,(n+6)//7))
+    ix=((starts[...,None]+np.arange(7))%n).reshape(12000,-1)[:,:n]
+    w=np.zeros((12000,n),dtype=np.int16)
+    np.add.at(w,(np.arange(12000)[:,None],ix),1)
+    w.flags.writeable=False
+    return w
+
 for variant in ('default','roundtrip'):
     S=pd.read_csv(root/f'data/prior_{variant}_predictions.csv.gz',float_precision='round_trip',parse_dates=['quarter']).set_index('quarter')
     original=pd.read_csv(root/'data/relative_timing.csv.gz',float_precision='round_trip',parse_dates=['quarter']).set_index('quarter').loc[S.index]
@@ -22,7 +35,6 @@ for variant in ('default','roundtrip'):
             stats.append(dict(tag=t,policy=policy,n=len(S),kept=int(keep.sum()),coverage=keep.mean(),mae=S.loss[keep].mean(),tail100=int((S.loss[keep]>100).sum()),cost15=np.where(keep,S.loss,15).mean()))
     a=pd.DataFrame(stats);a.to_csv(out/f'prior_{variant}_levels.csv',index=False)
     # Paired exact denominator inference for calibrated policy. Coverage is not matched on test data.
-    from numpy.random import default_rng
     outrows=[]
     for policy in ['prior','rank','cost15']:
         for metric in ['retained_mae','cost15','coverage']:
@@ -33,7 +45,9 @@ for variant in ('default','roundtrip'):
                 elif metric=='cost15':num=np.where(keep,S.loss,15);den=np.ones(len(S))
                 else:num=keep;den=np.ones(len(S))
                 nums.append(num);dens.append(den)
-            frame=pd.DataFrame(np.column_stack(nums+dens),index=S.index);ar=frame.resample('D').sum().to_numpy();n=len(ar);rng=default_rng(74151);starts=rng.integers(0,n,(12000,(n+6)//7));ix=((starts[...,None]+np.arange(7))%n).reshape(12000,-1)[:,:n];w=np.zeros((12000,n),dtype=np.int16);np.add.at(w,(np.arange(12000)[:,None],ix),1)
+            frame=pd.DataFrame(np.column_stack(nums+dens),index=S.index)
+            ar=frame.resample('D').sum().to_numpy()
+            w=bootstrap_weights(len(ar))
             def get(a):
                 A,B,C,D,E,F=np.moveaxis(a[...,:6]/a[...,6:],-1,0);return {'add_stale':A-C,'add_fresh':D-F,'interaction':A-C-D+F,'update_interaction':B-C-E+F,'local_refresh_vs_forecast':C-D}
             p=get(ar.sum(0));q=get(w@ar)

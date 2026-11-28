@@ -1,4 +1,4 @@
-"""Counterfactual crossing-alert replay. See PROTOCOL.md for clocks and populations."""
+"""Counterfactual crossing-alert replay; see specifications/first_event_replay.md."""
 import argparse
 import json
 import lzma

@@ -11,6 +11,18 @@ CONCENTRATION=ROOT/'extensions/concentration_sensitivity'
 ADDITIONAL=ROOT/'extensions/additional_comparators'
 from integrity import verify_release
 
+STAGES = {
+    'core_result_contract': 'Checking the earlier-price result schema',
+    'extension_result_contract': 'Checking the matched-task result schema',
+    'core_49_tables': 'Earlier-price analyses',
+    'target_specific_extension': 'Matched price tasks',
+    'extension_block_sensitivity': 'Resampling sensitivity',
+    'parser_sensitivity': 'Decimal-parsing sensitivity',
+    'retention_sensitivity': 'Retention sensitivity',
+    'concentration_sensitivity': 'Concentration sensitivity',
+    'additional_comparators': 'Additional comparators',
+}
+
 def run(output):
     start=time.monotonic()
     count=verify_release(ROOT)
@@ -18,9 +30,16 @@ def run(output):
     with tempfile.TemporaryDirectory(prefix='information-service-full-release-') as folder:
         temp=Path(folder);logs=temp/'execution_logs';logs.mkdir()
         def execute(name,args):
-            print('Running '+name,flush=True)
-            with (logs/(name+'.log')).open('w') as log:
-                result=subprocess.run([sys.executable,'-B']+list(map(str,args)),cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
+            print('Progress: '+STAGES[name],flush=True)
+            with (logs/(name+'.log')).open('w',encoding='utf-8') as log:
+                with subprocess.Popen([sys.executable,'-B']+list(map(str,args)),cwd=ROOT,env=env,
+                                      stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                                      text=True,encoding='utf-8',errors='replace',bufsize=1) as result:
+                    for line in result.stdout:
+                        log.write(line)
+                        if line.startswith('Progress: '):
+                            print(line,end='',flush=True)
+                    result.wait()
             if result.returncode:
                 print((logs/(name+'.log')).read_text(),flush=True)
                 raise RuntimeError(name+' failed; exit '+str(result.returncode))

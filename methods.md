@@ -1,5 +1,11 @@
 # Alert-service bounds
 
+## Evaluation scope
+
+The analyses are retrospective and use outcomes through October 31, 2026. Their [scientific specifications](specifications/) describe exploratory analyses designed after earlier outcomes were known. Source timestamps establish nominal availability; actual historical receipt times are unobserved. The replay evaluates a counterfactual alert service under the stated clocks and observation rules.
+
+Paired block resampling holds fitted scores and resulting actions fixed. Unless a table identifies a simultaneous family, intervals are pointwise. The intervals do not include model-fitting uncertainty. Event penalties and implementation costs are appraisal inputs on a common consequence scale; realized organizational costs and benefits are not estimated. A positive opportunity bound identifies possible improvement, while achievement by an available predictor remains an empirical question.
+
 ## Opportunity within a fixed event history
 
 Fix a threshold, receipt clock, same-time ordering and deadline. Earlier emissions stand, and each original first event has one suppression decision. Let \(A_T,A_P\) count still-open transient and persistent events. A gate suppresses \(B_T,B_P\), with \(0\le B_T\le A_T\) and \(0\le B_P\le A_P\). Penalties \(c_T,c_P\), gate cost \(C_j\) and the cost \(C_S\) of suppressing every still-open event are nonnegative and share a consequence scale and evaluation period.
@@ -82,8 +88,12 @@ All comparisons use integer arithmetic. The selected feasible counts \((L,N)\) g
 
 For service exclusion, the analogous objective is \(N_P-rE_T(d)\), with rational updates for \(N_P/E_T(d)\). Sharpness requires joint attainment of the relevant extrema on the same compatible history. Each reported setting has its own witness; thresholds, clocks and orderings are evaluated separately. The ranges describe the recorded calendar's admissible histories, separately from sampling intervals.
 
-The main completion set preserves finite archived signs. `extensions/calendar_quality/` separately tests missing reception and unresolved threshold signs for readings flagged `DataIssue`. Its 168 settings preserve the distinction between those uncertainty sets. The joint sensitivity permits either threshold sign for received, finite DataIssue readings and either sign or non-reception for already missing readings. A lexicographic recurrence maximizes the persistent count and minimizes the early-transient count among those maxima; an unrestricted minimization verifies joint attainment. All 56 pairs equal the quality-sign-only extrema. Run `extensions/calendar_quality/combined/combined_check.py` as described in the README. `verify_coherent_bounds.py` and the service checks replay exported certificates and compare the dynamic programs with exhaustive short-history enumeration.
+The main completion set preserves finite archived signs. `extensions/calendar_quality/` separately tests missing reception and unresolved threshold signs for readings flagged `DataIssue`. Its 168 settings preserve the distinction between those uncertainty sets. A `DataIssue` flag records uncertainty in publication or calculation; it does not establish that every flagged numeric indication is wrong. The joint sensitivity permits either threshold sign for received, finite DataIssue readings and either sign or non-reception for already missing readings. A lexicographic recurrence maximizes the persistent count and minimizes the early-transient count among those maxima; an unrestricted minimization verifies joint attainment. All 56 pairs equal the quality-sign-only extrema. The [reproduction guide](documentation/reproduce.md#joint-sensitivity) gives the command for this joint sensitivity. `verify_coherent_bounds.py` and the service checks replay exported certificates and compare the dynamic programs with exhaustive short-history enumeration.
 
-## Reproduction
+## Specifications and fitting populations
 
-`python -B reproduce.py --output-dir outputs/results` runs these calculations, proof checks, witness replays and numerical-reference comparisons. The fixed comparison specification is retained in `specifications/restricted_gate_comparison.md`; the other scientific specifications are in `specifications/`. Detailed results are supplied as machine-readable tables rather than repeated here.
+The [restricted-gate specification](specifications/restricted_gate_comparison.md) defines the fixed comparison. [Specification lineage](provenance/specification_lineage.csv) records the original and current paths and SHA-256 digests for the archived design records. Historical fit records retain the original digests.
+
+The 160 earlier-deadline fits and 280 minute-ten persistence fits use different eligible training populations. Stored-score evaluation reuses their fitted probabilities. It estimates neither fitting uncertainty nor prospective performance, and the deadline comparison combines changes in information with changes in training populations.
+
+The [reproduction guide](documentation/reproduce.md) covers the calculations, proof checks, witness replays and numerical comparisons. The [result indexes](documentation/results_index.csv) and [supplementary index](documentation/supplementary_results_index.csv) identify their source tables.

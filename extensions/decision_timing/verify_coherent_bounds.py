@@ -123,41 +123,56 @@ def verify_and_compress_witness(patterns, finals, initial, deadline, strict,
     outcome labels and initial sign are sufficient to reconstruct the entire
     witness without publishing 29,184 rows per endpoint and setting.
     """
-    old = initial
-    late = total = 0
+    assert len(witness) == len(patterns) == len(finals) == len(GRID)
+    observed = np.asarray(patterns, dtype=np.int8)
+    completed = observed.copy()
+    labels = np.asarray(finals).copy()
+    transitions = np.asarray(witness)
+    incoming, outgoing, dl, dn = transitions.T
+    assert incoming[0] == initial
+    assert np.array_equal(incoming[1:], outgoing[:-1])
+
+    uncertain = np.flatnonzero((observed == -1).any(axis=1) | (labels == -1))
+    chosen_first = []
+    for j in uncertain:
+        path, label, first = completed_quarter(
+            patterns[j], int(finals[j]), tuple(transitions[j]), deadline + int(strict))
+        completed[j] = path
+        labels[j] = label
+        chosen_first.append(first)
+    assert ((observed == -1) | (observed == completed)).all()
+    assert ((finals == -1) | (finals == labels)).all()
+    assert ((completed == 0) | (completed == 1)).all()
+    assert ((labels == 0) | (labels == 1)).all()
+
+    # Replay every completed quarter in chronological bin order, independently
+    # of the DP. Array operations retain exact integer signs and counts.
+    first = np.zeros(len(GRID), dtype=np.int16)
+    before = incoming
+    for j in range(completed.shape[1]):
+        now = completed[:, j]
+        crossing = (before == 0) & (now == 1) & (first == 0)
+        first[crossing] = j + 1
+        before = now
+    actual_total = (first > 0) & (labels == 0)
+    actual_late = actual_total & (first > deadline if strict else first >= deadline)
+    assert np.array_equal(first[uncertain], chosen_first)
+    assert np.array_equal(before, outgoing)
+    assert np.array_equal(actual_total, dn)
+    assert np.array_equal(actual_late, dl)
+    assert (int(actual_late.sum()), int(actual_total.sum())) == expected
+
     changed = []
-    for q, pattern, final, transition in zip(GRID, patterns, finals, witness):
-        incoming, outgoing, dl, dn = transition
-        assert incoming == old
-        path, label, first = completed_quarter(pattern, int(final), transition,
-                                               deadline + int(strict))
-        assert all(known == -1 or known == filled for known, filled in zip(pattern, path))
-        assert final == -1 or label == final
-        # Independent replay of the concrete sign completion, not its DP state.
-        replay_first = 0
-        before = incoming
-        for j, now in enumerate(path, 1):
-            if before == 0 and now == 1 and replay_first == 0:
-                replay_first = j
-            before = now
-        actual_total = int(replay_first > 0 and label == 0)
-        actual_late = int(actual_total == 1 and
-                          (replay_first > deadline if strict else replay_first >= deadline))
-        assert replay_first == first and before == outgoing
-        assert (actual_late, actual_total) == (dl, dn)
-        late += actual_late
-        total += actual_total
-        old = outgoing
-        if -1 in pattern or final == -1:
-            changed.append(dict(quarter=q, incoming=incoming, outgoing=outgoing,
-                first_bin=first, late=dl, total=dn, observed_final_side=int(final),
-                completed_final_side=label,
-                observed_pattern=''.join('?' if x == -1 else str(x) for x in pattern),
-                completed_pattern=''.join(str(x) for x in path)))
-    assert (late, total) == expected
+    for j in uncertain:
+        changed.append(dict(quarter=GRID[j], incoming=int(incoming[j]), outgoing=int(outgoing[j]),
+            first_bin=int(first[j]), late=int(dl[j]), total=int(dn[j]),
+            observed_final_side=int(finals[j]), completed_final_side=int(labels[j]),
+            observed_pattern=''.join('?' if x == -1 else str(x) for x in patterns[j]),
+            completed_pattern=''.join(str(x) for x in completed[j])))
     return changed
 
 
+@lru_cache(maxsize=None)
 def contribution_options(pattern, persistent, deadline, strict):
     """Transition options as (incoming sign, outgoing sign, late, total)."""
     options = set()
@@ -235,22 +250,30 @@ def optimize_ratio(options, initial, maximize, keep_witness=False):
     return pair, iterations, witness
 
 
+@lru_cache(maxsize=None)
+def marginal_contribution(pattern, final, predecessor, deadline, strict):
+    starts = (0, 1) if predecessor == -1 else (predecessor,)
+    firsts = {t for s in starts for _, t in quarter_options(pattern, s)}
+    late = lambda t: t > 0 and (t > deadline if strict else t >= deadline)
+    has_late = any(late(t) for t in firsts)
+    has_early = any(t > 0 and not late(t) for t in firsts)
+    mandatory = 0 not in firsts and final == 0
+    return (has_early, has_late, mandatory and has_early and not has_late,
+            mandatory and has_late and not has_early)
+
+
 def independent_marginal(patterns, finals, initial, deadline, strict):
     ep = lp = er = lr = 0
     for j, (pattern, final) in enumerate(zip(patterns, finals)):
         if final == 1:
             continue
         pre = initial if j == 0 else patterns[j - 1][-1]
-        starts = (0, 1) if pre == -1 else (pre,)
-        firsts = {t for s in starts for _, t in quarter_options(pattern, s)}
-        late = lambda t: t > 0 and (t > deadline if strict else t >= deadline)
-        has_late = any(late(t) for t in firsts)
-        has_early = any(t > 0 and not late(t) for t in firsts)
-        mandatory = 0 not in firsts and final == 0
-        ep += has_early
-        lp += has_late
-        er += mandatory and has_early and not has_late
-        lr += mandatory and has_late and not has_early
+        early, late, required_early, required_late = marginal_contribution(
+            pattern, final, pre, deadline, strict)
+        ep += early
+        lp += late
+        er += required_early
+        lr += required_late
     return {'early_possible': ep, 'late_possible': lp,
             'early_required': er, 'late_required': lr,
             'lower_share': lr / (lr + ep) if lr + ep else np.nan,

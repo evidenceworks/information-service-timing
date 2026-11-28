@@ -73,7 +73,7 @@ def _git(root, *args):
 
 
 def verify_commit(root, commit):
-    """Hash every scientific blob in commit A, not just its manifest.
+    """Hash every scientific blob in a local commit.
 
     This is a read-only local check. A complete manifest in the working tree
     does not establish that ignored files or their exact bytes reached Git.

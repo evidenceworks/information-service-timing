@@ -29,9 +29,10 @@ def run(predictions,historyfile,out):
     history=pd.read_csv(historyfile,parse_dates=['quarter'])
     history=history.loc[history.original_matched]
     prior=pd.read_csv(predictions/'persistence_contrasts.csv')
+    prior=prior.set_index(['lag','ordering','variant','learner','ratio','arm','comparator'],verify_integrity=True)
     outputs=[];original_intervals_verified=0
     for block in (7,14):
-        w=draw_weights(block);keys=[];values=[];points=[];groups=[]
+        w=draw_weights(block);keys=[];values=[];points=[];groups=[];intervals=[]
         for (lag,order),data in daily.groupby(['lag','ordering'],sort=True):
             h=history.loc[history.lag.eq(lag)]
             den=h.groupby(h.quarter.dt.normalize()).size().reindex(DAYS,fill_value=0).to_numpy()
@@ -54,12 +55,13 @@ def run(predictions,historyfile,out):
                     point=totals[j]-totals[k]
                     delta=resamples[:,j]-resamples[:,k]
                     lo,hi=np.quantile(delta,[.025,.975])
-                    old=prior.query('lag==@lag and ordering==@order and variant==@variant and learner==@learner and ratio==@ratio and arm==@arm and comparator==@comparator').iloc[0]
+                    old=prior.loc[(lag,order,variant,learner,ratio,arm,comparator)]
                     assert abs(point-old.advantage_per1000)<1e-12
                     assert abs(lo-old[f'lo_block{block}'])<1e-10
                     assert abs(hi-old[f'hi_block{block}'])<1e-10
                     original_intervals_verified+=1
                     keys.append(record);points.append(point);values.append(delta);groups.append((lag,order))
+                    intervals.append((lo,hi))
                     local.append(len(keys)-1)
             assert len(local)==864
         assert len(keys)==3456
@@ -72,7 +74,7 @@ def run(predictions,historyfile,out):
             ix=[j for j,g in enumerate(groups) if g==ctx]
             critical=float(np.quantile(np.abs(standardized[:,ix]).max(axis=1),.95))
             for j in ix:
-                lo,hi=np.quantile(result[:,j],[.025,.975])
+                lo,hi=intervals[j]
                 outputs.append({**keys[j],'advantage_per1000':point[j],
                     'pointwise_lo':lo,'pointwise_hi':hi,'resample_sd':sd[j],
                     'context_family_size':864,'context_critical':critical,

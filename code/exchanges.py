@@ -1,16 +1,24 @@
 """Reanalyse archived original masks and scores; moving-block inference conditional on fitted policies."""
 from pathlib import Path
+from functools import lru_cache
 import pandas as pd
 import numpy as np
 
 R=Path(__file__).resolve().parents[1]
+@lru_cache(maxsize=8)
+def block_indexes(n, days, reps):
+    # Each comparison uses the same seed; equal settings have identical draws.
+    rng=np.random.default_rng(1979+days)
+    starts=rng.integers(0,n,(reps,int(np.ceil(n/days))))
+    indexes=((starts[:,:,None]+np.arange(days))%n).reshape(reps,-1)[:,:n]
+    indexes.flags.writeable=False
+    return indexes
+
 def blocks(frame, days=7, reps=3000):
     # Joint circular moving day blocks. Ratio of summed contributions to original retained-base indicators.
     daily=frame.resample('D').sum()
     arr=daily.to_numpy()
-    rng=np.random.default_rng(1979+days)
-    starts=rng.integers(0,len(arr),(reps,int(np.ceil(len(arr)/days))))
-    indexes=((starts[:,:,None]+np.arange(days))%len(arr)).reshape(reps,-1)[:,:len(arr)]
+    indexes=block_indexes(len(arr),days,reps)
     sums=arr[indexes].sum(axis=1)
     return np.quantile(sums[:,0]/sums[:,1],[.025,.975])
 def mask(g,s,coverage):

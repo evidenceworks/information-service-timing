@@ -38,6 +38,9 @@ def run(source,pred_dir,out):
     checks.append(dict(variant=variant,learner=learner,fit_windows=len(win),observed_prices=len(x),scorable=int(known.sum()),matched=len(cohort_keys),all_thresholds_and_fallbacks='PASS',all_cohort_keys='PASS'))
     for cohort,g in [('matched',x.loc[cohort_keys]),('broad',x.loc[known])]:
      N=len(g);prop=g.proposal.to_numpy();ref=g.reference.to_numpy();months=g.month.to_numpy();pactive=prop!=1;assert N==(28202 if cohort=='matched' else 29059)
+     month_masks=[(mo,months==mo) for mo in sorted(set(months))]
+     monthly_budgets=[(use,round(.7*(prop[use]!=1).sum())) for _,use in month_masks]
+     di=(g.index.normalize()-DAYS[0]).days.to_numpy()
      policies={'no_screen':{'raw':prop},'prior70_triggers':{'distance':gate(prop,g.prior_distance.to_numpy(bool))}}
      if cohort=='matched':
       policies['rank70_triggers']={'distance':gate(prop,rank_trigger(d.loc[g.index,'distance'].to_numpy(),prop,months,g.index))}
@@ -61,16 +64,16 @@ def run(source,pred_dir,out):
       m=float(policy[8:]) if policy.startswith('direct_M') else 1.
       for a,act in arms.items():
        assert np.isin(act,[0,1,2]).all();arr=counts(act,ref,prop);tot=arr.sum(0);assert tot[2]==tot[4]+tot[5]+tot[7] and tot[3]==tot[5]+tot[6]+tot[7]
-       if policy in ['rank70_triggers','mae_rank70_triggers']:assert all((act[months==m0]!=1).sum()==round(.7*((prop[months==m0]!=1).sum())) for m0 in set(months))
+       if policy in ['rank70_triggers','mae_rank70_triggers']:assert all((act[use]!=1).sum()==budget for use,budget in monthly_budgets)
        key=dict(variant=variant,learner=learner,cohort=cohort,policy=policy,arm=a)
        ac=policy+'__'+a;wide[ac]=act
        if prior_saved is not None and ac in prior_saved:assert np.array_equal(act,prior_saved[ac]),(variant,policy,a)
        v=eval_metrics(tot[None,:],m).ravel();levels.append({**key,**dict(zip(metrics,tot)), 'policy_M':m,'wrong_trigger_rate':v[0],'correct_per_eligible':v[1],'miss_per_eligible':v[2],'loss_at_policy_M':v[3]})
-       for mo in sorted(set(months)):monthly.append({**key,'month':mo,**dict(zip(metrics,arr[months==mo].sum(0)))})
+       for mo,use in month_masks:monthly.append({**key,'month':mo,**dict(zip(metrics,arr[use].sum(0)))})
        for ii in range(3):
         for jj in range(3):confusion.append({**key,'action':ii,'reference':jj,'count':int(((act==ii)&(ref==jj)).sum())})
        # explicit day bins and resampling; counts match all totals.
-       di=(g.index.normalize()-DAYS[0]).days.to_numpy();day=np.zeros((nd,len(metrics)),dtype=np.int64);np.add.at(day,di,arr);assert np.array_equal(day.sum(0),tot)
+       day=np.zeros((nd,len(metrics)),dtype=np.int64);np.add.at(day,di,arr);assert np.array_equal(day.sum(0),tot)
        boot=weights@day;points[(policy,a)]=tot;boots[(policy,a)]=boot
        dr=pd.DataFrame(day,columns=metrics);dr['day']=DAYS
        for k,v in key.items():dr[k]=v
