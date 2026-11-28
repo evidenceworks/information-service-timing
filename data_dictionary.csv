@@ -1,0 +1,23 @@
+field,meaning,units,definition
+quarter,UTC quarter-hour start,UTC timestamp,Unique observation key; source periods stated in README
+short,Final validated SI is non-positive,0 or 1,Observed physical outcome; one for final SI ≤ 0
+loss,Absolute minute-8 price discrepancy,EUR/MWh,Absolute difference between minute-8 indication and validated settlement price
+month,UTC evaluation month,YYYY-MM,Derived from quarter key
+p_t8f0,"Fitted final-short probability, t8f0",probability,Logistic-model probability; the source official forecast is an input only in forecast-enabled cells
+r_t8f0,"Fitted expected price discrepancy, t8f0",EUR/MWh,Boosted regression risk score used to rank or threshold the fixed minute-8 indication
+k_t8f0,"Stored 70% monthly retention, t8f0",Boolean,True when retained under exact monthly count and deterministic tie rule
+p_t8f8,"Fitted final-short probability, t8f8",probability,Logistic-model probability; the source official forecast is an input only in forecast-enabled cells
+r_t8f8,"Fitted expected price discrepancy, t8f8",EUR/MWh,Boosted regression risk score used to rank or threshold the fixed minute-8 indication
+k_t8f8,"Stored 70% monthly retention, t8f8",Boolean,True when retained under exact monthly count and deterministic tie rule
+p_t8f10,"Fitted final-short probability, t8f10",probability,Logistic-model probability; the source official forecast is an input only in forecast-enabled cells
+r_t8f10,"Fitted expected price discrepancy, t8f10",EUR/MWh,Boosted regression risk score used to rank or threshold the fixed minute-8 indication
+k_t8f10,"Stored 70% monthly retention, t8f10",Boolean,True when retained under exact monthly count and deterministic tie rule
+p_t10f0,"Fitted final-short probability, t10f0",probability,Logistic-model probability; the source official forecast is an input only in forecast-enabled cells
+r_t10f0,"Fitted expected price discrepancy, t10f0",EUR/MWh,Boosted regression risk score used to rank or threshold the fixed minute-8 indication
+k_t10f0,"Stored 70% monthly retention, t10f0",Boolean,True when retained under exact monthly count and deterministic tie rule
+p_t10f8,"Fitted final-short probability, t10f8",probability,Logistic-model probability; the source official forecast is an input only in forecast-enabled cells
+r_t10f8,"Fitted expected price discrepancy, t10f8",EUR/MWh,Boosted regression risk score used to rank or threshold the fixed minute-8 indication
+k_t10f8,"Stored 70% monthly retention, t10f8",Boolean,True when retained under exact monthly count and deterministic tie rule
+p_t10f10,"Fitted final-short probability, t10f10",probability,Logistic-model probability; the source official forecast is an input only in forecast-enabled cells
+r_t10f10,"Fitted expected price discrepancy, t10f10",EUR/MWh,Boosted regression risk score used to rank or threshold the fixed minute-8 indication
+k_t10f10,"Stored 70% monthly retention, t10f10",Boolean,True when retained under exact monthly count and deterministic tie rule

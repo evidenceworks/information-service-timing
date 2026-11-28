@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "contexts": 56,
+  "gates_per_context": 8,
+  "rows": {
+    "valuation_frontier.csv": 129,
+    "valuation_boundaries.csv": 129,
+    "opportunity_decomposition.csv": 448
+  },
+  "brute_force_loss_comparisons": 56499,
+  "arithmetic": "Exact rational line intersections; integer event counts",
+  "scope": "Historical fixed actions, all original clocks/thresholds/orderings/parsers; zero incremental costs for the frontier; no refitting or new outcomes",
+  "input_sha256": {
+    "fixed_gates.csv": "1af854ec5475e60098aa2ac0e61b6034b33c21c0740a3dcd73fa36f403b3a932",
+    "cohorts.csv": "479da5e8dd502d884ace78d3ea8c686ae87d18ef5e205bb20ab9b6d3c444df6c",
+    "first_events.csv.gz": "7091460c1ce97fe396e7a91b3ff866961aee74b424edaba6d78de9ed54f940a2"
+  }
+}

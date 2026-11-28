@@ -1,0 +1,26 @@
+{
+  "eligible_quarters": 29003,
+  "first_events": 5192,
+  "no_event_quarters": 23811,
+  "total_transient": 1558,
+  "total_persistent": 3634,
+  "threshold": 100,
+  "nominal_clock": "bin_end",
+  "first_event_bins": [
+    1,
+    14
+  ],
+  "deadlines": [
+    5,
+    10
+  ],
+  "orderings": [
+    "score_first",
+    "event_first"
+  ],
+  "penalties": "Nonnegative per-event units; all costs total over the same eligible cohort; raw incremental cost zero.",
+  "cache_rule": "Cache each probability at its deadline. Earlier original first events always forward; compare only the first event without retry.",
+  "forward_rule": "For cT+cP>0, forward eligible events if p>=cT/(cT+cP); equality forwards. Both penalties zero also forwards.",
+  "net_gain": "cT*blocked_transient - cP*blocked_persistent - candidate_cost",
+  "comparison": "Every candidate against raw, timing at both deadlines, history at both deadlines and both fitted feature sets at both deadlines."
+}

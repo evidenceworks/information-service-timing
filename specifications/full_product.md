@@ -1,0 +1,10 @@
+# Complete-product comparison for the current-price task
+
+Scientific specification for the archived exploratory analysis.
+This record is not a new preregistration. The original
+document digest and the current specification digest are recorded in
+`provenance/specification_lineage.csv`.
+
+Written before executing the additional fits, after the earlier matched-price outcomes were known. This is a targeted exploratory comparator check, not independent confirmation.
+
+The main result contrasts refreshed local inputs with older local inputs plus the official short probability. The earlier complete-product analysis did not directly test the stale-telemetry arm on the matched current-price task. Test whether supplying the six probabilities and published point forecast in addition to the original log odds changes the direct refresh comparison. Use the matched 28,202-quarter P10 cohort, exact fitting/calibration windows, original estimator and parameters, identical price inputs and both existing decimal parsing variants. Fit the full-product model for each local vintage. Preserve archived t8f0, t8f10, t10f0 and t10f10 scores unchanged. Also fit a price-features-only benchmark, to establish whether the physical inputs matter beyond the current quote information. Do not tune parameters or pick a favorable variant. Require exact equality of evaluation keys and labels to the original matched task; abort if extra fields are missing in any fitting, calibration or test row. Evaluate exact monthly 70% retention, prior-calibrated threshold and direct risk≤15, using equal-count MAE and common-denominator penalty loss. For each variant compare refreshed local inputs with older local inputs plus the full product, and full versus abbreviated forecast on each vintage. Use paired 7-day circular block percentile intervals (12,000 draws, seed 263303) with each retained denominator recalculated. Report all contrasts and monthly results; no post-October outcomes. The frozen future experiment is not accessed. Treat full-product comparisons as exploratory pointwise sensitivity, not a search for the best model or proof of operational savings.

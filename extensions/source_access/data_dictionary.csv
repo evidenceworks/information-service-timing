@@ -1,0 +1,14 @@
+file,field,definition
+recovery_inventory.csv,dataset,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,month,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,locator,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,rows,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,body_sha256,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,retrieval_url,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,retrieval_url_basis,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,retrieval_scope,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,current_response_verification,Preserved from source_retrieval_map.csv
+recovery_inventory.csv,local_recovered_path,Repository-relative path to the recovered original compressed body; empty if absent
+recovery_inventory.csv,local_recovery_status,recovered_original_body or original_body_unavailable
+recovery_inventory.csv,local_compressed_sha256,SHA-256 of the included .json.xz file; original uncompressed body digest remains in body_sha256
+recovery_inventory.csv,reconstruction_scope,primary_task_complete_month for 2025-2026; historical_partial_month for recovered 2024 sources; historical_unavailable for absent 2024 sources

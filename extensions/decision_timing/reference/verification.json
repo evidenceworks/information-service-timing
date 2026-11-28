@@ -1,0 +1,69 @@
+{
+  "raw_2026_rows": 436012,
+  "raw_sources": [
+    {
+      "file": "source_snapshots/ods133_2025-12.json.xz",
+      "compressed_sha256": "8bde2f6f3c4a89ce5c781138483de66fde0747880e2eb6283bfc977c2a92d62e",
+      "records": 44628
+    },
+    {
+      "file": "source_snapshots/ods133_2026-01.json.xz",
+      "compressed_sha256": "63785902b402ba8814a60d4d767bfa6bfd4eb824d2a4f2af101c883dce19c8c5",
+      "records": 44637
+    },
+    {
+      "file": "source_snapshots/ods133_2026-02.json.xz",
+      "compressed_sha256": "20b1361a6161d25986242c0ec930b052ceb9916cc8faca016288c6d8a29a6cf3",
+      "records": 40153
+    },
+    {
+      "file": "source_snapshots/ods133_2026-03.json.xz",
+      "compressed_sha256": "ef4453638a12bbe3f73c527baf6eab4c7f42fe16f6938934883f55d02fb26222",
+      "records": 44639
+    },
+    {
+      "file": "source_snapshots/ods133_2026-04.json.xz",
+      "compressed_sha256": "2e62659ec5da71d4ee614f47100e39982829669cd49a416366bd36b3fd214a28",
+      "records": 43196
+    },
+    {
+      "file": "source_snapshots/ods133_2026-05.json.xz",
+      "compressed_sha256": "082cedfde662ed6155743d22841a72c792ed39c63abd8227a29b494de5b906cd",
+      "records": 44639
+    },
+    {
+      "file": "source_snapshots/ods133_2026-06.json.xz",
+      "compressed_sha256": "76b625d6c1eef88b4c3e824db16b2baf6fabfb26b8aa4495c9422cdaffc4481a",
+      "records": 43192
+    },
+    {
+      "file": "source_snapshots/ods133_2026-07.json.xz",
+      "compressed_sha256": "fb7cd9c89706edf7023e4664c6e2e1db8402d59ab4136bb0bc72b6e0f899db6e",
+      "records": 44639
+    },
+    {
+      "file": "source_snapshots/ods133_2026-08.json.xz",
+      "compressed_sha256": "ccccc00b8f3afb5bbba11917934f6a68224d9bb115ebaad2e3d92bda02751308",
+      "records": 44638
+    },
+    {
+      "file": "source_snapshots/ods133_2026-09.json.xz",
+      "compressed_sha256": "129f63447d30f84b14bda9824e193826a83cb7299b8632f245fd4b8d405f61ea",
+      "records": 43199
+    },
+    {
+      "file": "source_snapshots/ods133_2026-10.json.xz",
+      "compressed_sha256": "2fcb76db5338da6f9824e37ac133c9b5bd795a588bc59ebef83ebd58ed47fdc4",
+      "records": 43080
+    }
+  ],
+  "matched_events_exact": 30615,
+  "original_level_rows_exact": 224,
+  "pointwise_bootstrap_draws": 12000,
+  "bootstrap_seeds": {
+    "7": 26112648,
+    "14": 26112655
+  },
+  "missing_bounds": "Valid marginal outer bounds conditional on known threshold signs and validated outcomes; no assumption that missing prices match observed paths. Adjacent missing quarter endpoints are relaxed separately, so endpoints are not claimed jointly sharp.",
+  "analysis": "first_event_timing"
+}

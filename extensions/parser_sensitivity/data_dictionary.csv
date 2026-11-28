@@ -1,0 +1,10 @@
+file,field,meaning,units
+round_trip_predictions_2026.csv.gz,quarter,Unique UTC quarter-hour timestamp,UTC
+round_trip_predictions_2026.csv.gz,loss8,Absolute discrepancy of minute-8 and validated settlement price,EUR/MWh
+round_trip_predictions_2026.csv.gz,loss10,Absolute discrepancy of minute-10 and validated settlement price,EUR/MWh
+round_trip_predictions_2026.csv.gz,month,UTC calendar test month,YYYY-MM
+round_trip_predictions_2026.csv.gz,r{target}_{cell},Predicted absolute discrepancy for target8 or10 and six-cell configuration,EUR/MWh
+round_trip_predictions_2026.csv.gz,rank{target}_{cell},Exact monthly70percent selection with later timestamp tie preference,boolean
+round_trip_predictions_2026.csv.gz,prior{target}_{cell},Predicted risk at or below earlier calibration70percentile,boolean
+round_trip_predictions_2026.csv.gz,risk15{target}_{cell},Predicted risk at or below15EUR/MWh,boolean
+round_trip_thresholds.csv,prior_threshold,Earlier calibration70percentile by month target and cell,EUR/MWh

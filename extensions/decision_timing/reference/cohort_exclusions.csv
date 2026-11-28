@@ -1,0 +1,3 @@
+lag,calendar_n,validated_n,invalid_outcomes,complete_n,broad_n,incomplete_validated,missing_first_predecessor,broad_with_december_predecessor,incomplete_validated_with_predecessor,matched_with_predecessor
+0,29184,29180,4,29006,29002,178,1,29003,177,28164
+1,29184,29180,4,29004,29000,180,1,29001,179,28162

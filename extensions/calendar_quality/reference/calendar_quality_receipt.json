@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "settings": 168,
+  "baseline_and_missing_reception_agree": true,
+  "all_jointly_attained": true,
+  "quality_flag_counts": {
+    "0": 99639,
+    "1": 90105
+  },
+  "sources": [
+    {
+      "dataset": "ods133",
+      "month": "2025-12",
+      "rows": 44628,
+      "body_sha256": "63b8f2dbc1f7e94e6b4f54162cc8da0248d0acdeded1957bc1147d2306895ea5"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-01",
+      "rows": 44637,
+      "body_sha256": "ce13d18de382c31b8a25cb53dc3c0182acfbe639a822520c9bd988e335983f3b"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-02",
+      "rows": 40153,
+      "body_sha256": "2b47c6d34e26ca39781a8d38693ba5aca78c1ccffe2b835cdc8415ece125f917"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-03",
+      "rows": 44639,
+      "body_sha256": "550f8955d887f1324e756875bbae30e61876791bfc1b24ba6d5e4c9767c81c44"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-04",
+      "rows": 43196,
+      "body_sha256": "81f2b9e5bd42764e1d94f06bd04a9da7f5efca1c7aba9d2b42373428c45632de"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-05",
+      "rows": 44639,
+      "body_sha256": "aaa8c9c61afdd838d28eba3a783bbefbe85df5133891053a41110b59b099e73f"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-06",
+      "rows": 43192,
+      "body_sha256": "8958224e17cc513e4be4dca284f22a1b22a89c24832005499d11b7c0259b7810"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-07",
+      "rows": 44639,
+      "body_sha256": "d0185a6204732dcf9340ce3ad35f04c0cbd720f7fd0e5eb7decaa3c967f5b3fd"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-08",
+      "rows": 44638,
+      "body_sha256": "5d0314c12f3b230240487e0632f36f3fb3dc6d244d37e528c49094b0f2d78469"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-09",
+      "rows": 43199,
+      "body_sha256": "04e649a2651f741ef11cc6c57daebd2a6b517015c3c5096ad836cc246e4a20cb"
+    },
+    {
+      "dataset": "ods133",
+      "month": "2026-10",
+      "rows": 43080,
+      "body_sha256": "0d0719ace78956988b0ee0a28f1980c2bc548135c341f8c4b5b4d5c7fea79940"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-01",
+      "rows": 2976,
+      "body_sha256": "10f730579286608441534eab8d92270dc0aa259c7c808431079a675375bcdf87"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-02",
+      "rows": 2688,
+      "body_sha256": "d4efd1d6c51c4021b08bffb8a1c0c58fdcd4f40cf7eb16aa66be9157ca95097c"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-03",
+      "rows": 2976,
+      "body_sha256": "fae3e9deafaeb4fa2fb5a8b0f8c78e1ef944a800e9e3d02449b8f5828417d58b"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-04",
+      "rows": 2880,
+      "body_sha256": "ce330a08881494bf6eb77e0c5307482186af6b3ba9fc5e61aaf00bf08186b38b"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-05",
+      "rows": 2976,
+      "body_sha256": "d0b125112709a9f737a571fc69c17161ccc2109e985eb7fd00e5a75ee7bb0ab4"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-06",
+      "rows": 2880,
+      "body_sha256": "e92877df822d6d7d705c667a65f222ae254647d77912ac8d848ac2169c084036"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-07",
+      "rows": 2976,
+      "body_sha256": "efcecc887c4fdd27ea4f5ec2aaee448ce556fcfb4f8edf3d5365b725a26a3b6a"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-08",
+      "rows": 2976,
+      "body_sha256": "519139c431b472aada362f7b101310621a393d92d14c925f75b5cecfb183c20e"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-09",
+      "rows": 2880,
+      "body_sha256": "51623e1117a3342466720047bf970502afaeced9a1800e95c4f3cfac17af7160"
+    },
+    {
+      "dataset": "ods134",
+      "month": "2026-10",
+      "rows": 2976,
+      "body_sha256": "d2954ea4df01ffdd2f74080899fcf461663352726670fac30c4293febb512b81"
+    }
+  ],
+  "prospective_protocol_executed": false
+}

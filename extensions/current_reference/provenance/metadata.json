@@ -1,0 +1,20 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "parser": "pandas default",
+  "source_sha256": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42",
+  "code_sha256": "d6680a6464e20c02226a6b818e75c6ea9d78102cdcad34f5d4f56672f8d82664",
+  "plan_sha256": "0865730e921b45acb7bdf4848f542c915e14fd287e18f7536e456641718ddc47",
+  "n": 28202,
+  "retained_rank": 19741,
+  "source_n_2026": 28204,
+  "dropped_2026": 2,
+  "earliest_test": "2026-01-01 00:00:00+00:00",
+  "latest_test": "2026-10-31 22:45:00+00:00",
+  "seed": 260112,
+  "draws": 12000,
+  "scope": "Post-discovery target-specific matched refit; fixed learner, prior splits, no later outcomes; conditional paired pointwise intervals"
+}

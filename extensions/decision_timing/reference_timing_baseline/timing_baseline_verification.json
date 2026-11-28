@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "contexts": 56,
+  "original_action_rows_exact": 448,
+  "original_frontier_rows_exact": 129,
+  "rows": {
+    "timing_baseline_counts.csv": 728,
+    "timing_baseline_frontiers.csv": 282,
+    "timing_baseline_boundaries.csv": 282,
+    "timing_baseline_discrimination.csv": 336,
+    "timing_baseline_leave_month_frontiers.csv": 1374,
+    "timing_baseline_leave_month_counts.csv": 5040,
+    "timing_baseline_daily.csv.gz": 221312,
+    "timing_baseline_individual.csv.gz": 122460
+  },
+  "inputs_sha256": {
+    "extensions/decision_timing/reference/fixed_gates.csv": "1af854ec5475e60098aa2ac0e61b6034b33c21c0740a3dcd73fa36f403b3a932",
+    "extensions/decision_timing/reference/first_events.csv.gz": "7091460c1ce97fe396e7a91b3ff866961aee74b424edaba6d78de9ed54f940a2",
+    "extensions/decision_timing/reference_valuation/valuation_frontier.csv": "96f82a694cf8cffdf9568fa6c12af0601849d889a054e0b343de7fd4c9a90507",
+    "extensions/additional_comparators/product/default_predictions.csv.gz": "dde70b9701df74009d27098b4b80e0ae1baa2febd7b72b03bd20b847e3c77a55",
+    "extensions/additional_comparators/product/round_trip_predictions.csv.gz": "02651a898c915353d72adddc5d4d11b22a0752439001bf8b032fe0b53d0be8f9"
+  },
+  "assumptions": "Recorded fixed actions; positive persistent penalty; zero incremental costs; every threshold, clock, ordering and numerical variant retained; all suffix cutoffs reported.",
+  "scope": "No new outcomes, no new fits, original numerical results preserved. Leave-month frontiers diagnose concentration and are not independent validation."
+}

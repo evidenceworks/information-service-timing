@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "threshold": 100,
+  "lag": 0,
+  "ratios": [
+    1,
+    4,
+    10,
+    14,
+    16,
+    20,
+    25,
+    50
+  ],
+  "draws": 12000,
+  "block_days": [
+    7,
+    14
+  ],
+  "seeds": {
+    "7": 26112648,
+    "14": 26112655
+  },
+  "n": 28163,
+  "simultaneous_family": 448,
+  "rows": {
+    "timing_stability_intervals.csv": 896,
+    "timing_stability_winner_shares.csv": 576,
+    "timing_stability_elementary_envelope.csv": 448,
+    "timing_stability_joint_decisions.csv": 448,
+    "timing_stability_leave_month_presence.csv": 36
+  },
+  "scope": "Exploratory fixed-action historical sensitivity. Two parsers and both orderings; no re-fitting. Winner frequency is not a probability of population optimality. Envelope percentile diagnostics are descriptive; formal gate comparisons retain both elementary actions in one simultaneous family.",
+  "input_sha256": {
+    "timing_baseline_daily.csv.gz": "0792a9d74dcc96394572f182038b98a13032992f536f0d41f44d5fe2a87dd085",
+    "timing_baseline_leave_month_frontiers.csv": "6f6bfa4ac8f6127777dd5b5ed4a3a33afc464cd9b26615f01c4a2756942b5243",
+    "event_histories_2025_2026.csv.gz": "ae7ea3165f03637f1f7a2ef2a9ef572c689bbd6f14a0439853f99bd0f23f5a0f"
+  }
+}

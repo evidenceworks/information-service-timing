@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "fits": 160,
+  "prediction_rows": 232024,
+  "evaluation_quarters": 29003,
+  "plan_sha256": "ff80d4d14c7a4fefae678717672c0909d865066c03e80acd174c4c5a6682ae9e",
+  "input_sha256": {
+    "panel": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42",
+    "histories": "ae7ea3165f03637f1f7a2ef2a9ef572c689bbd6f14a0439853f99bd0f23f5a0f",
+    "plan": "ff80d4d14c7a4fefae678717672c0909d865066c03e80acd174c4c5a6682ae9e"
+  },
+  "prediction_sha256": "bcb684d01d07dc3aa6b6113f8db5905efef6a1f795273c56fdc57d357f189b32",
+  "cohorts_sha256": "daf8a2199284a8f76de585521845f28c0314ac153b2d44d08d468284efe98c34",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "python": "3.12.14",
+  "convergence_warnings": [],
+  "single_class_fallbacks": 0,
+  "max_outcome": "2026-10-31",
+  "feature_sets": {
+    "price": [
+      "price",
+      "absolute_price",
+      "quote_gap",
+      "price_range",
+      "distance100"
+    ],
+    "local": [
+      "price",
+      "absolute_price",
+      "quote_gap",
+      "price_range",
+      "distance100",
+      "si",
+      "momentum",
+      "ace"
+    ]
+  },
+  "seconds": 19.455,
+  "scope": "Exploratory refits of both deadlines on one complete-history price/local cohort; no forecast-completeness requirement; fixed earlier training dates and no tuning."
+}

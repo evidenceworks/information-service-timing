@@ -1,0 +1,5 @@
+ordering,deadline,eligible_quarters,first_events,transient,persistent,open_transient,open_persistent
+score_first,5,29003,5192,1558,3634,293,1293
+score_first,10,29003,5192,1558,3634,34,507
+event_first,5,29003,5192,1558,3634,220,1069
+event_first,10,29003,5192,1558,3634,20,418

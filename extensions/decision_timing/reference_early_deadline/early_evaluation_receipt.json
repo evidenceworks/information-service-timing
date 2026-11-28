@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "evaluation_quarters": 29003,
+  "first_events": 5192,
+  "fits_performed_in_evaluation": 0,
+  "draws": 12000,
+  "block_days": [
+    7,
+    14
+  ],
+  "seeds": {
+    "7": 261126447,
+    "14": 261126454
+  },
+  "ratios": [
+    1,
+    4,
+    10,
+    14,
+    16,
+    20,
+    25,
+    50
+  ],
+  "policies": [
+    "raw",
+    "timing5",
+    "timing10",
+    "history5",
+    "history10",
+    "price5",
+    "local5",
+    "price10",
+    "local10"
+  ],
+  "pairwise_family_size": 2304,
+  "rows": {
+    "early_cohorts.csv": 16,
+    "early_cohort_flow.csv": 9,
+    "early_cohort_quarters.csv.gz": 29003,
+    "early_action_counts.csv": 576,
+    "early_daily_actions.csv.gz": 175104,
+    "early_individual_actions.csv.gz": 41536,
+    "early_probability_quality.csv": 48,
+    "early_calculator_events.csv": 20768,
+    "early_oracle_ceiling.csv": 32,
+    "early_contrasts.csv": 4608,
+    "early_joint_decisions.csv": 512,
+    "early_oracle_exclusion.csv": 2,
+    "early_r20_logit_concentration.csv": 8,
+    "early_r20_logit_monthly.csv": 80,
+    "early_r20_logit_leave_month.csv": 80
+  },
+  "prediction_sha256": "bcb684d01d07dc3aa6b6113f8db5905efef6a1f795273c56fdc57d357f189b32",
+  "input_sha256": {
+    "panel": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42",
+    "histories": "ae7ea3165f03637f1f7a2ef2a9ef572c689bbd6f14a0439853f99bd0f23f5a0f",
+    "plan": "ff80d4d14c7a4fefae678717672c0909d865066c03e80acd174c4c5a6682ae9e"
+  },
+  "scope": "Conditional paired circular-day inference holding scores and ratio-specific actions fixed. Includes all new pairwise comparisons; excludes fitting and specification-selection uncertainty.",
+  "added_concentration_diagnostic": "Added after inspecting ratio20 logistic result: both parsers/orderings, timing5 and price5 comparators, all ten month omissions; descriptive fixed actions, no new fits or inferential selection.",
+  "seconds": 15.164
+}

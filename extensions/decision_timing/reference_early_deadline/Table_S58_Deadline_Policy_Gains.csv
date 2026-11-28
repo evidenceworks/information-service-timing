@@ -1,0 +1,19 @@
+learner,policy,r_1,r_4,r_10,r_14,r_16,r_20,r_25,r_50
+boost,Forward every original alert,0.000,0.000,-56.442,-96.852,-117.057,-157.466,-207.978,-460.539
+boost,Suppress all still-open alerts at minute 5,-34.479,-4.172,0.000,0.000,0.000,0.000,0.000,0.000
+boost,Suppress all still-open alerts at minute 10,-16.309,-12.792,-62.200,-97.921,-115.781,-151.502,-196.152,-419.405
+boost,Historical frequency at minute 5,0.000,-1.345,0.000,0.000,0.000,0.000,0.000,0.000
+boost,Historical frequency at minute 10,0.000,0.000,-59.683,-97.266,-116.022,-151.502,-196.152,-419.405
+boost,Price-only model at minute 5,-1.793,1.724,-1.689,-0.276,-0.965,-1.758,-1.310,0.448
+boost,Current-local model at minute 5,-1.207,8.206,-1.345,-2.758,-3.172,-2.448,-0.241,0.379
+boost,Price-only model at minute 10,-0.138,-1.069,-55.925,-94.301,-113.092,-149.709,-194.842,-418.267
+boost,Current-local model at minute 10,-0.138,-1.483,-57.063,-94.611,-112.161,-148.226,-193.015,-419.577
+logit,Forward every original alert,0.000,0.000,-56.442,-96.852,-117.057,-157.466,-207.978,-460.539
+logit,Suppress all still-open alerts at minute 5,-34.479,-4.172,0.000,0.000,0.000,0.000,0.000,0.000
+logit,Suppress all still-open alerts at minute 10,-16.309,-12.792,-62.200,-97.921,-115.781,-151.502,-196.152,-419.405
+logit,Historical frequency at minute 5,0.000,-1.345,0.000,0.000,0.000,0.000,0.000,0.000
+logit,Historical frequency at minute 10,0.000,0.000,-59.683,-97.266,-116.022,-151.502,-196.152,-419.405
+logit,Price-only model at minute 5,-0.517,1.103,0.069,-0.138,-0.241,0.276,0.276,0.138
+logit,Current-local model at minute 5,-0.586,6.586,0.793,-0.862,0.000,1.621,1.069,0.276
+logit,Price-only model at minute 10,0.000,-0.207,-58.097,-96.162,-116.126,-152.329,-197.497,-419.370
+logit,Current-local model at minute 10,0.000,-0.172,-59.373,-97.197,-114.850,-151.950,-197.945,-420.922

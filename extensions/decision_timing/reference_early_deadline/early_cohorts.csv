@@ -1,0 +1,17 @@
+population,ordering,deadline,eligible_quarters,no_event_quarters,first_events,transient,persistent,open_events,open_transient,open_persistent
+common_price_local,score_first,5,29003,23811,5192,1558,3634,1586,293,1293
+common_price_local,score_first,10,29003,23811,5192,1558,3634,541,34,507
+common_price_local,event_first,5,29003,23811,5192,1558,3634,1289,220,1069
+common_price_local,event_first,10,29003,23811,5192,1558,3634,438,20,418
+original_matched,score_first,5,28163,23072,5091,1534,3557,1560,287,1273
+original_matched,score_first,10,28163,23072,5091,1534,3557,536,33,503
+original_matched,event_first,5,28163,23072,5091,1534,3557,1269,214,1055
+original_matched,event_first,10,28163,23072,5091,1534,3557,434,20,414
+common_and_original_matched,score_first,5,28163,23072,5091,1534,3557,1560,287,1273
+common_and_original_matched,score_first,10,28163,23072,5091,1534,3557,536,33,503
+common_and_original_matched,event_first,5,28163,23072,5091,1534,3557,1269,214,1055
+common_and_original_matched,event_first,10,28163,23072,5091,1534,3557,434,20,414
+broad_complete_validated,score_first,5,29003,23811,5192,1558,3634,1586,293,1293
+broad_complete_validated,score_first,10,29003,23811,5192,1558,3634,541,34,507
+broad_complete_validated,event_first,5,29003,23811,5192,1558,3634,1289,220,1069
+broad_complete_validated,event_first,10,29003,23811,5192,1558,3634,438,20,418

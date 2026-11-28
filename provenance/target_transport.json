@@ -1,0 +1,24 @@
+{
+  "estimand": "Target transport of unchanged P8-trained rank-70 masks",
+  "new_target": "Absolute discrepancy of P10 against the same validated settlement outcome",
+  "original_target": "Absolute discrepancy of P8 against that outcome",
+  "date_bounds": [
+    "2026-01-01 00:00:00+00:00",
+    "2026-10-31 22:45:00+00:00"
+  ],
+  "n": 28204,
+  "days": 304,
+  "retained_per_cell": 19743,
+  "seed": 825110,
+  "draws": 12000,
+  "block_days": 7,
+  "resampling": "Common circular calendar-day block weights; cell-specific selected denominators recomputed in every draw",
+  "scope": "Exploratory, conditional on fitted scores, fixed actions and existing selected specification; no retraining, re-ranking or post-October outcomes",
+  "pointwise_intervals": true,
+  "sources": {
+    "data/relative_timing.csv.gz": "4009e7b000dafd726ec66ff6a8b19bcf2e5a34752958f8937c6a5c7fca825b4a",
+    "data/quarters.csv.gz": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42",
+    "reference/reference_substitution.csv": "5b8417257d8047932b7de1faa01c3022a2e77b1151d347ad25f64308dbb1e7cf"
+  },
+  "code_sha256": "c186d98dc2da155c666cd9ea7a1191e7dea1b925afa0bbd863562773657d94e4"
+}

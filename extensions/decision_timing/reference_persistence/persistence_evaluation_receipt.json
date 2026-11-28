@@ -1,0 +1,24 @@
+{
+  "action_rows": 1280,
+  "contrast_rows": 3456,
+  "simultaneous_rows": 1536,
+  "ratios": [
+    1,
+    4,
+    10,
+    14,
+    16,
+    20,
+    25,
+    50
+  ],
+  "draws": 12000,
+  "seeds": {
+    "7": 261126437,
+    "14": 261126444
+  },
+  "existing_first_event_records_verified": 10119,
+  "event_histories_sha256": "ae7ea3165f03637f1f7a2ef2a9ef572c689bbd6f14a0439853f99bd0f23f5a0f",
+  "predictions_sha256": "fee09b06b9ab6414e24334fa18c6c9c5e08565d7b85eeb4043687ccbbe9d9fd8",
+  "uncertainty": "Paired circular calendar-day bootstrap conditional on fitted scores and ratio-specific actions; no fitting or selection uncertainty."
+}

@@ -1,0 +1,13 @@
+file,field,unit,interpretation
+data/matched_target_predictions_2026.csv.gz,quarter,UTC timestamp,"Unique quarter start, common to both target tasks"
+data/matched_target_predictions_2026.csv.gz,month,YYYY-MM,UTC test month
+data/matched_target_predictions_2026.csv.gz,loss8; loss10,EUR/MWh,Absolute difference between task-minute indication and validated settlement price
+data/matched_target_predictions_2026.csv.gz,r{target}_{cell},EUR/MWh,Earlier-trained predicted absolute discrepancy for target8/10 and cellt8f0/.../t10f10
+data/matched_target_predictions_2026.csv.gz,rank{target}_{cell},Boolean,Exact monthly round(0.7*n) selection with later-time tie preference
+data/matched_target_predictions_2026.csv.gz,prior{target}_{cell},Boolean,Risk at or below earlier calibration70th percentile
+data/matched_target_predictions_2026.csv.gz,risk15{target}_{cell},Boolean,Risk at or below15
+data/thresholds.csv,"month,target,tag",Composite key,"One threshold per test month, target task and information cell"
+data/thresholds.csv,prior_threshold,EUR/MWh,70th percentile of predictions on earlier calibration sample
+reference/paired_contrasts.csv,"estimate,lo,hi",Metric dependent,Pointwise paired circular7-day interval; MAE/cost15 inEUR/MWh and coverage as proportion
+reference/prior_penalty_boundaries.csv,"alpha,beta,crossing",EUR/MWh; proportion; EUR/MWh,Loss advantage=alpha+beta*penalty for fixed prior actions; crossing hypothetical
+provenance/training_windows.csv,"train_keys_sha256,cal_keys_sha256",SHA-256,Ordered UTC datetime integer keys used in every cell for that month

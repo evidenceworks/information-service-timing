@@ -1,0 +1,26 @@
+file,variable,unit,definition
+budget_levels.csv,parser,category,Numerical parsing variant used when fitting the preserved scores: default or round_trip.
+budget_levels.csv,target,minute,Price target; 10 denotes the current minute-10 indication.
+budget_levels.csv,budget,proportion,Target retention proportion applied separately in each month.
+budget_levels.csv,n,quarter-hours,Eligible current-price observations.
+budget_levels.csv,retained,quarter-hours,Pooled retained count; identical in refresh and augmentation at each budget.
+budget_levels.csv,augmentation_mae,EUR/MWh,"Retained MAE under t8f10, adding the forecast to older physical summaries."
+budget_levels.csv,refresh_mae,EUR/MWh,"Retained MAE under t10f0, refreshing local physical summaries without the forecast."
+budget_levels.csv,refresh_advantage,EUR/MWh,Augmentation MAE minus refresh MAE; positive values favor refresh.
+budget_levels.csv,pointwise_lo,EUR/MWh,2.5th percentile of paired seven-day block bootstrap contrasts.
+budget_levels.csv,pointwise_hi,EUR/MWh,97.5th percentile of paired seven-day block bootstrap contrasts.
+budget_levels.csv,relative_reduction_pct,percent,100 times refresh_advantage divided by augmentation_mae; retained-discrepancy reduction.
+budget_levels.csv,bootstrap_sd,EUR/MWh,Sample standard deviation of 12000 bootstrap contrasts.
+budget_levels.csv,draws,draws,Number of paired circular block resamples.
+budget_levels.csv,seed,integer,Seed used for the shared resampling sequence.
+budget_levels.csv,block_days,days,Length of each circular calendar-day block.
+budget_levels.csv,joint_critical_10,dimensionless,95th percentile of the maximum absolute centered standardized bootstrap deviation across all ten parser-budget comparisons.
+budget_levels.csv,joint_lo_10,EUR/MWh,Observed contrast minus joint_critical_10 times bootstrap_sd.
+budget_levels.csv,joint_hi_10,EUR/MWh,Observed contrast plus joint_critical_10 times bootstrap_sd.
+budget_monthly.csv,parser,category,Numerical parsing variant used for the stored fitted scores.
+budget_monthly.csv,budget,proportion,Monthly target retention proportion.
+budget_monthly.csv,month,UTC calendar month,Month of the test observations.
+budget_monthly.csv,tag,category,t8f10 is augmentation of older physical summaries; t10f0 is local refresh.
+budget_monthly.csv,n,quarter-hours,Eligible observations in the month.
+budget_monthly.csv,retained,quarter-hours,"Retained observations, using round-to-even and later-quarter priority for ties."
+budget_monthly.csv,mae,EUR/MWh,Retained mean absolute discrepancy in that month and configuration.

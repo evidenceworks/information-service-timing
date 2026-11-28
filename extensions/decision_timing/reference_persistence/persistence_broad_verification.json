@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "draws": 12000,
+  "block_days": [
+    7,
+    14
+  ],
+  "seeds": {
+    "7": 261126437,
+    "14": 261126444
+  },
+  "comparisons_per_context": 864,
+  "global_comparison_family": 3456,
+  "original_pointwise_interval_rows_exact": 6912,
+  "rows": {
+    "persistence_broad_simultaneous.csv": 6912,
+    "persistence_broad_joint_decisions.csv": 1792
+  },
+  "scope": "Additional exploratory family; original192-comparison price-only families retained unchanged. Conditional on fitted scores and ratio-specific actions; no model-fitting or specification uncertainty.",
+  "input_sha256": {
+    "persistence_daily_actions.csv.gz": "7b3d61c4808099611981115ac4b3f372a0019325c50de4446dfaaaa17daedd46",
+    "persistence_contrasts.csv": "af032ab5ee16bda129152d21c75c18e85d820cf7e2422ce4120e22937781415e",
+    "event_histories_2025_2026.csv.gz": "ae7ea3165f03637f1f7a2ef2a9ef572c689bbd6f14a0439853f99bd0f23f5a0f"
+  }
+}

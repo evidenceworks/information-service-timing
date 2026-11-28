@@ -1,0 +1,15 @@
+{
+  "source": "TFSC_Elia_Refined_Study_2026-11-26_v3.3.zip",
+  "source_sha256": "c153898abddfa5c7c1276191f2ae30564c72ce9a1810981b17699078af9f78e2",
+  "fits": 70,
+  "matched_n": 28202,
+  "broader_scorable": 29059,
+  "draws": 12000,
+  "seed": 261127,
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.8.0",
+  "python": "3.13.5",
+  "seconds": 17.17,
+  "simultaneous_family": 2
+}

@@ -1,0 +1,33 @@
+{
+  "n": 28202,
+  "rank_retained": 19741,
+  "source_sha256": {
+    "default": "ef56dc50aa65bbd8e7d0d55b93c81ad37fc1d81f4af0a74e66d7ebf834841b87",
+    "round_trip": "f4ea09bf2e7912ce4ade27fbe83c78f7572db155ee121d74dbd78cc56f6285df"
+  },
+  "draws": 12000,
+  "resampling": [
+    {
+      "kind": "7day",
+      "block_days": 7,
+      "seed": 260112
+    },
+    {
+      "kind": "14day",
+      "block_days": 14,
+      "seed": 260114
+    },
+    {
+      "kind": "month",
+      "block_days": null,
+      "seed": 260110
+    }
+  ],
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "reference_tables": 0,
+  "numeric_comparisons": {},
+  "scope": "Exploratory post-discovery concentration checks, conditional on the published fitted scores and fixed monthly 70% actions. Intervals are pointwise. Capping changes evaluation loss only. Omitted months/days are excluded from both configurations and retained denominators are recalculated separately. Extremes are discrepancies greater than 100 EUR/MWh. Influence ranks use centered first-order daily contributions to the difference of retained means."
+}

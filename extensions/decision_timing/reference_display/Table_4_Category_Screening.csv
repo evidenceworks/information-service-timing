@@ -1,0 +1,9 @@
+configuration,arm,n,proposed,active,incorrect_category,incorrect_category_pct,correct,miss,false,wrong
+Distance to category threshold,distance,28202,8363,5853,384,6.560738083034342,5469,2808,383,1
+Price only,price_only,28202,8363,5853,271,4.63010422005809,5582,2695,270,1
+Older local information,t8f0,28202,8363,5853,234,3.9979497693490518,5619,2657,232,2
+Older local information and short forecast,t8f10,28202,8363,5853,224,3.827097215103366,5629,2647,222,2
+Older local information and full forecast,t8full,28202,8363,5853,222,3.7929267042542287,5631,2645,220,2
+Current local information,t10f0,28202,8363,5853,186,3.177857508969759,5667,2609,184,2
+Current local information and short forecast,t10f10,28202,8363,5853,192,3.280369041517171,5661,2615,190,2
+Current local information and full forecast,t10full,28202,8363,5853,194,3.3145395523663077,5659,2617,192,2

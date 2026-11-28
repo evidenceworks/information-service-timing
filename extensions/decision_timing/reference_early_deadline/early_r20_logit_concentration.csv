@@ -1,0 +1,9 @@
+variant,learner,ordering,ratio,policy,comparator,total_gain,gain_per1000,affected_quarters,affected_days,affected_months,beneficial_quarters,adverse_quarters,persistent_saved,extra_transient_forwarded,largest_day_gain,largest_month_gain,largest_month_share
+default,logit,score_first,20,local5,timing5,47,1.6205220149639692,47,33,7,47,0,47,0,3,14,0.2978723404255319
+default,logit,score_first,20,local5,price5,39,1.344688480502017,39,28,6,39,0,39,0,3,11,0.28205128205128205
+round_trip,logit,score_first,20,local5,timing5,47,1.6205220149639692,47,33,7,47,0,47,0,3,14,0.2978723404255319
+round_trip,logit,score_first,20,local5,price5,39,1.344688480502017,39,28,6,39,0,39,0,3,11,0.28205128205128205
+default,logit,event_first,20,local5,timing5,45,1.5515636313484813,45,33,7,45,0,45,0,3,13,0.28888888888888886
+default,logit,event_first,20,local5,price5,37,1.275730096886529,37,28,6,37,0,37,0,3,10,0.2702702702702703
+round_trip,logit,event_first,20,local5,timing5,45,1.5515636313484813,45,33,7,45,0,45,0,3,13,0.28888888888888886
+round_trip,logit,event_first,20,local5,price5,37,1.275730096886529,37,28,6,37,0,37,0,3,10,0.2702702702702703

@@ -1,0 +1,5 @@
+deadline,ordering,calendar_quarters,witness_persistent,witness_early_transient,witness_open_transient,exact_exclusion_ratio,exclusion_ratio,maximum_persistent,minimum_early_transient,iterations,equality_allows_oracle_tie,nonnegative_candidate_cost,withdrawal_cost
+5,score_first,29184,3745,1269,293,3745/1269,2.951142631993696,3745,1269,2,True,True,0
+5,event_first,29184,3745,1342,220,3745/1342,2.790611028315946,3745,1342,2,True,True,0
+10,score_first,29184,3745,1528,34,3745/1528,2.450916230366492,3745,1528,2,True,True,0
+10,event_first,29184,3745,1542,20,3745/1542,2.428664072632944,3745,1542,2,True,True,0

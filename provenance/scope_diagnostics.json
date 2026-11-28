@@ -1,0 +1,16 @@
+{
+  "analysis": "Exploratory estimand and policy diagnostics, fixed scores and actions; no model fitting",
+  "last_evaluation_quarter": "2026-10-31 22:45:00+00:00",
+  "bootstrap": "Paired circular seven-calendar-day blocks; separate fixed-mask numerator and denominator, 12000 draws",
+  "seed": 825110,
+  "input_sha256": {
+    "data/quarters.csv.gz": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42",
+    "data/relative_timing.csv.gz": "4009e7b000dafd726ec66ff6a8b19bcf2e5a34752958f8937c6a5c7fca825b4a",
+    "data/prior_default_predictions.csv.gz": "5fdc7e922f84280873b91448080f412c36266aaeee82298b145fbf6385a7c502",
+    "data/prior_roundtrip_predictions.csv.gz": "69437c545ab66bb3f6cde80bdf771bfdbd4b5236774f4e01a2baf52c9a240da3"
+  },
+  "notes": [
+    "Price substitution changes the reference being scored; it is not the original fixed-P8 factorial estimand.",
+    "All-penalty statement is finite-sample algebra for the two unchanged prior-quantile action vectors, not uniform inference or dominance of reoptimized rules."
+  ]
+}

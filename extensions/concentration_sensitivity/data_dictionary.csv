@@ -1,0 +1,32 @@
+file,field,definition
+concentration_intervals.csv,parser,Numerical read variant: default or round_trip
+concentration_intervals.csv,diagnostic,original absolute discrepancy; capped_100 caps discrepancy at 100 EUR/MWh; extreme_rate_100 uses indicator discrepancy >100
+concentration_intervals.csv,resampling,"Paired circular 7day or 14day blocks, or whole-month resampling"
+concentration_intervals.csv,n,Eligible quarter-hours remaining
+concentration_intervals.csv,augmentation_retained,Retained quarter-hours under older telemetry plus minute-10 forecast
+concentration_intervals.csv,refresh_retained,Retained quarter-hours under minute-10 telemetry without forecast
+concentration_intervals.csv,augmentation_value,Retained mean of the indicated outcome under augmentation
+concentration_intervals.csv,refresh_value,Retained mean of the indicated outcome under refresh
+concentration_intervals.csv,refresh_advantage,Augmentation minus refresh retained mean; positive favors refresh
+concentration_intervals.csv,lo,Pointwise paired 95% bootstrap interval lower bound
+concentration_intervals.csv,hi,Pointwise paired 95% bootstrap interval upper bound
+concentration_intervals.csv,draws,Bootstrap draw count
+concentration_intervals.csv,seed,Random generator seed
+leave_month_out.csv,parser,Numerical read variant: default or round_trip
+leave_month_out.csv,omitted_month,UTC evaluation month omitted from both configurations
+leave_month_out.csv,n,Eligible quarter-hours remaining
+leave_month_out.csv,augmentation_retained,Retained quarter-hours under older telemetry plus minute-10 forecast
+leave_month_out.csv,refresh_retained,Retained quarter-hours under minute-10 telemetry without forecast
+leave_month_out.csv,refresh_advantage,Augmentation minus refresh retained mean; positive favors refresh
+day_influence.csv,parser,Numerical read variant: default or round_trip
+day_influence.csv,rank,Descending absolute daily influence rank with chronological ties
+day_influence.csv,day,UTC calendar day
+day_influence.csv,signed_influence,"Centered first-order daily contribution to the difference of retained means, EUR/MWh"
+day_influence.csv,absolute_influence,"Absolute centered daily influence, EUR/MWh"
+influential_day_exclusions.csv,parser,Numerical read variant: default or round_trip
+influential_day_exclusions.csv,excluded_days,Number of highest absolute influence days removed from both configurations
+influential_day_exclusions.csv,n,Eligible quarter-hours remaining
+influential_day_exclusions.csv,augmentation_retained,Retained quarter-hours under older telemetry plus minute-10 forecast
+influential_day_exclusions.csv,refresh_retained,Retained quarter-hours under minute-10 telemetry without forecast
+influential_day_exclusions.csv,refresh_advantage,Augmentation minus refresh retained mean; positive favors refresh
+influential_day_exclusions.csv,days,Semicolon-separated UTC days removed

@@ -1,0 +1,18 @@
+{
+  "source_document_sha256": "2ea2a2600e1d35b8ee05db1d4ff41b3e712bae68433e746173a170c10bc4f427",
+  "source_locator": "Table S20; paragraph P0137; physical table 20",
+  "rows": 11,
+  "precision": "Six decimal places reported in the authoritative table; no additional precision inferred",
+  "reproduced_171_output_member": false,
+  "reconcilable_rows": [
+    "Compact local learner",
+    "Compact augmented learner",
+    "Expanded local learner",
+    "Expanded augmented learner"
+  ],
+  "reconciliation_inputs": [
+    "reference/historical_frontier.csv: cover=native; family=compact or full",
+    "data/archive_decisions.csv.gz: cover=native; base_keep/plus_keep and loss>100"
+  ],
+  "remaining_scope": "Seven initial baseline rule-level score vectors are absent from the supplied reproduction inputs. Their values are preserved as historical reported results."
+}

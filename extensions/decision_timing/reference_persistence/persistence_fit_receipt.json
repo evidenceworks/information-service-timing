@@ -1,0 +1,112 @@
+{
+  "fits": 280,
+  "source_panel_sha256": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42",
+  "event_histories_sha256": "ae7ea3165f03637f1f7a2ef2a9ef572c689bbd6f14a0439853f99bd0f23f5a0f",
+  "prediction_sha256": "fee09b06b9ab6414e24334fa18c6c9c5e08565d7b85eeb4043687ccbbe9d9fd8",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.8.0",
+  "python": "3.12.14",
+  "seconds": 13.4,
+  "max_outcome": "2026-10-31",
+  "target_threshold": 100,
+  "selection": "complete first crossings with first_bin>=10, bin-end clock",
+  "features": {
+    "price_only": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100"
+    ],
+    "t8f0": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100",
+      "x_si8",
+      "x_momentum8",
+      "x_ace8"
+    ],
+    "t8f10": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100",
+      "x_si8",
+      "x_momentum8",
+      "x_ace8",
+      "logodds10"
+    ],
+    "t8full": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100",
+      "x_si8",
+      "x_momentum8",
+      "x_ace8",
+      "logodds10",
+      "bin0",
+      "bin1",
+      "bin2",
+      "bin3",
+      "bin4",
+      "bin5",
+      "point_si"
+    ],
+    "t10f0": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100",
+      "x_si10",
+      "x_momentum10",
+      "x_ace10"
+    ],
+    "t10f10": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100",
+      "x_si10",
+      "x_momentum10",
+      "x_ace10",
+      "logodds10"
+    ],
+    "t10full": [
+      "price10",
+      "absprice10",
+      "gap10",
+      "range10",
+      "distance100",
+      "x_si10",
+      "x_momentum10",
+      "x_ace10",
+      "logodds10",
+      "bin0",
+      "bin1",
+      "bin2",
+      "bin3",
+      "bin4",
+      "bin5",
+      "point_si"
+    ]
+  },
+  "ratios": [
+    1,
+    4,
+    10,
+    14,
+    16,
+    20,
+    25,
+    50
+  ],
+  "bootstrap_scope": "conditional on the fitted scores and each ratio-specific action"
+}

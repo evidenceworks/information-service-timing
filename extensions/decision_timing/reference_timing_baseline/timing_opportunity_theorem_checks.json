@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "ceiling_and_oracle_configurations": 84672,
+  "positive_class_discrimination_checks": 729,
+  "gate_cost_maxima": 13608,
+  "ratio_checks": 68040,
+  "arithmetic": "Exact rational arithmetic; finite checks complement the general algebraic proof.",
+  "edge_cases": "Zero transient or persistent opportunities; zero penalties; identity forwarding or suppress-all actions; positive and unequal nonnegative costs."
+}

@@ -1,0 +1,8 @@
+element,nominal_minute,scope
+price indication,8,held fixed in all six configurations
+local telemetry,8,older local information set
+local telemetry,10,current local information set
+forecast computation cutoff,8,strictly before cutoff
+forecast computation cutoff,10,strictly before cutoff
+decision deadline,10,fixed in all six configurations
+quarter end,15,settlement reference concerns the whole quarter

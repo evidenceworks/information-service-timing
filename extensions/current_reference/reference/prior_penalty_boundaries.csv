@@ -1,0 +1,3 @@
+target,alpha,beta,crossing,cost15_advantage,scope
+8,0.2964959222750167,0.007198071058790157,-41.191024630541975,0.40446698815686905,"Fixed prior-quantile actions; empirical affine contrast, not optimized or simultaneous inference"
+10,0.2752110134033049,-0.007162612580668038,38.423272277227746,0.16777182469328433,"Fixed prior-quantile actions; empirical affine contrast, not optimized or simultaneous inference"

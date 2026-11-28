@@ -1,0 +1,17 @@
+ordering,ratio,calendar_quarters,known_quarters,excluded_quarters,persistent_penalty,transient_penalty,baseline_cost,minimum_candidate_cost,late_candidate_advantage_upper,late_candidate_advantage_upper_per1000,late_candidate_strictly_dominated_for_every_completion,late_candidate_cannot_strictly_improve_for_every_completion
+score_first,1,29184,29003,181,1,1,0,0,1215,41.63240131578947,False,False
+score_first,4,29184,29003,181,1,4,0,0,438,15.008223684210526,False,False
+score_first,10,29184,29003,181,1,10,0,0,-1116,-38.24013157894737,True,True
+score_first,14,29184,29003,181,1,14,0,0,-2152,-73.7390350877193,True,True
+score_first,16,29184,29003,181,1,16,0,0,-2670,-91.48848684210526,True,True
+score_first,20,29184,29003,181,1,20,0,0,-3706,-126.98739035087719,True,True
+score_first,25,29184,29003,181,1,25,0,0,-5001,-171.3610197368421,True,True
+score_first,50,29184,29003,181,1,50,0,0,-11476,-393.2291666666667,True,True
+event_first,1,29184,29003,181,1,1,0,0,1050,35.97861842105263,False,False
+event_first,4,29184,29003,181,1,4,0,0,450,15.419407894736842,False,False
+event_first,10,29184,29003,181,1,10,0,0,-750,-25.699013157894736,True,True
+event_first,14,29184,29003,181,1,14,0,0,-1550,-53.11129385964912,True,True
+event_first,16,29184,29003,181,1,16,0,0,-1950,-66.81743421052632,True,True
+event_first,20,29184,29003,181,1,20,0,0,-2750,-94.2297149122807,True,True
+event_first,25,29184,29003,181,1,25,0,0,-3750,-128.49506578947367,True,True
+event_first,50,29184,29003,181,1,50,0,0,-8750,-299.8218201754386,True,True

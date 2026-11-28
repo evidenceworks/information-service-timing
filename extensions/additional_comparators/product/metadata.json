@@ -1,0 +1,14 @@
+{
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0",
+  "n": 28202,
+  "fits": 60,
+  "draws": 12000,
+  "seed": 263303,
+  "source_predictions": {
+    "default": "ef56dc50aa65bbd8e7d0d55b93c81ad37fc1d81f4af0a74e66d7ebf834841b87",
+    "round_trip": "f4ea09bf2e7912ce4ade27fbe83c78f7572db155ee121d74dbd78cc56f6285df"
+  },
+  "panel_sha256": "ec6f056e8e9c9be08c5f1a974b62cf3bc7a621ca1fd2f7d3175ea8d986eeda42"
+}

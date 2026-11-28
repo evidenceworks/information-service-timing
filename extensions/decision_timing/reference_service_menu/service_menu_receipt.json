@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_sha256": {
+    "early_cohort_quarters.csv.gz": "daf8a2199284a8f76de585521845f28c0314ac153b2d44d08d468284efe98c34",
+    "early_action_counts.csv": "d59c6f1bca80b4e7dd1867453693aea2c9a1066f6b1645603f368aa7013ac49f",
+    "early_daily_actions.csv.gz": "f16464d86edd4a2074c138f1130018fc85db4c0a4d482c959b8e4937fa4f041e",
+    "early_predictions.csv.gz": "bcb684d01d07dc3aa6b6113f8db5905efef6a1f795273c56fdc57d357f189b32"
+  },
+  "eligible_quarters": 29003,
+  "first_events": 5192,
+  "total_transient": 1558,
+  "total_persistent": 3634,
+  "family_size": 2880,
+  "interval_rows": 5760,
+  "draws": 12000,
+  "critical_values": {
+    "7": 3.8170146361429773,
+    "14": 3.770979687424623
+  },
+  "action_rows": 640,
+  "clock_baseline_rows": 32,
+  "curve_segments": 30490,
+  "curve_contexts": 48,
+  "unchanged_fits": true,
+  "new_fits": 0,
+  "all_eight_ratio_fitted_point_gains_nonpositive": true,
+  "entire_ratio_curve_is_descriptive": true,
+  "seconds": 6.163
+}

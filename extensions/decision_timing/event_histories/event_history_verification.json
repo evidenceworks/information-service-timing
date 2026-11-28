@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "quarters_per_clock": 64224,
+  "rows": 128448,
+  "original_matched_event_rows_exact": 30615,
+  "sources": [
+    {
+      "file": "source_snapshots/ods133_2024-12.json.xz",
+      "sha256": "34b8d09c4c709a1da76a14e8ecc668c2459c2922dc0d9576489c1cd24f1ad314",
+      "rows": 44546
+    },
+    {
+      "file": "source_snapshots/ods133_2025-01.json.xz",
+      "sha256": "8c6b61e26e8ab444190c6c76f30e9a4d725fef7e7a706bf9f76d45097e292779",
+      "rows": 44587
+    },
+    {
+      "file": "source_snapshots/ods133_2025-02.json.xz",
+      "sha256": "f1e3d1a8998d88b819fd78027390d4203bbfee17d6761e345d42cd7da7db7ca1",
+      "rows": 40318
+    },
+    {
+      "file": "source_snapshots/ods133_2025-03.json.xz",
+      "sha256": "533cb9a316a5bf5fe3d1784449ca08d745fe771cbd57b15255a995672fbfef0d",
+      "rows": 44637
+    },
+    {
+      "file": "source_snapshots/ods133_2025-04.json.xz",
+      "sha256": "9a14cc455225a9a0373c469bbd4a1091f45adf2f417cbabf2f94a20c0d38e91b",
+      "rows": 43200
+    },
+    {
+      "file": "source_snapshots/ods133_2025-05.json.xz",
+      "sha256": "dfe60becfce28eb9b54fb70fe4d14b575b8cf80f5a58ec200df0f57ed1dfb874",
+      "rows": 44638
+    },
+    {
+      "file": "source_snapshots/ods133_2025-06.json.xz",
+      "sha256": "c4845fe19254cf4d9e37a0a4cefe8917146ac66efffc4599073ff4f1abc74def",
+      "rows": 43198
+    },
+    {
+      "file": "source_snapshots/ods133_2025-07.json.xz",
+      "sha256": "35f3391a517fc9fd38078328cf635e28dba59e9b19abeb8b3fe5ddea2c32c11f",
+      "rows": 44621
+    },
+    {
+      "file": "source_snapshots/ods133_2025-08.json.xz",
+      "sha256": "b1ef24d4196d3f653ba992e9d4eceab07d6ea1e977d3c80c0a5d76873a046057",
+      "rows": 44595
+    },
+    {
+      "file": "source_snapshots/ods133_2025-09.json.xz",
+      "sha256": "72504c78e5c3f02603cd54976e4366708e77e7ad5bf6f59ad1e6e4950e13b26f",
+      "rows": 43199
+    },
+    {
+      "file": "source_snapshots/ods133_2025-10.json.xz",
+      "sha256": "4d542c7fdaa5d0bddd1f4cf2d62ac5a7967f5fca077c1c67d9b140b97e435909",
+      "rows": 44519
+    },
+    {
+      "file": "source_snapshots/ods133_2025-11.json.xz",
+      "sha256": "48b29bee1aad6ee7a5f8806808fbc46ddff29536c2b1ff1cc774d281f393b9bd",
+      "rows": 43198
+    },
+    {
+      "file": "source_snapshots/ods133_2025-12.json.xz",
+      "sha256": "8bde2f6f3c4a89ce5c781138483de66fde0747880e2eb6283bfc977c2a92d62e",
+      "rows": 44628
+    },
+    {
+      "file": "source_snapshots/ods133_2026-01.json.xz",
+      "sha256": "63785902b402ba8814a60d4d767bfa6bfd4eb824d2a4f2af101c883dce19c8c5",
+      "rows": 44637
+    },
+    {
+      "file": "source_snapshots/ods133_2026-02.json.xz",
+      "sha256": "20b1361a6161d25986242c0ec930b052ceb9916cc8faca016288c6d8a29a6cf3",
+      "rows": 40153
+    },
+    {
+      "file": "source_snapshots/ods133_2026-03.json.xz",
+      "sha256": "ef4453638a12bbe3f73c527baf6eab4c7f42fe16f6938934883f55d02fb26222",
+      "rows": 44639
+    },
+    {
+      "file": "source_snapshots/ods133_2026-04.json.xz",
+      "sha256": "2e62659ec5da71d4ee614f47100e39982829669cd49a416366bd36b3fd214a28",
+      "rows": 43196
+    },
+    {
+      "file": "source_snapshots/ods133_2026-05.json.xz",
+      "sha256": "082cedfde662ed6155743d22841a72c792ed39c63abd8227a29b494de5b906cd",
+      "rows": 44639
+    },
+    {
+      "file": "source_snapshots/ods133_2026-06.json.xz",
+      "sha256": "76b625d6c1eef88b4c3e824db16b2baf6fabfb26b8aa4495c9422cdaffc4481a",
+      "rows": 43192
+    },
+    {
+      "file": "source_snapshots/ods133_2026-07.json.xz",
+      "sha256": "fb7cd9c89706edf7023e4664c6e2e1db8402d59ab4136bb0bc72b6e0f899db6e",
+      "rows": 44639
+    },
+    {
+      "file": "source_snapshots/ods133_2026-08.json.xz",
+      "sha256": "ccccc00b8f3afb5bbba11917934f6a68224d9bb115ebaad2e3d92bda02751308",
+      "rows": 44638
+    },
+    {
+      "file": "source_snapshots/ods133_2026-09.json.xz",
+      "sha256": "129f63447d30f84b14bda9824e193826a83cb7299b8632f245fd4b8d405f61ea",
+      "rows": 43199
+    },
+    {
+      "file": "source_snapshots/ods133_2026-10.json.xz",
+      "sha256": "2fcb76db5338da6f9824e37ac133c9b5bd795a588bc59ebef83ebd58ed47fdc4",
+      "rows": 43080
+    }
+  ],
+  "scope": "Historical full paths with archived final labels; first_bin=-1 means incomplete, zero means no event. original_matched reproduces the earlier matched cohort without the first 2026 predecessor. Neither fitted scores nor later outcomes enter reconstruction."
+}

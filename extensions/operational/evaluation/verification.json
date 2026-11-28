@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "variant": "default",
+      "learner": "boost",
+      "fit_windows": 70,
+      "observed_prices": 29063,
+      "scorable": 29059,
+      "matched": 28202,
+      "all_thresholds_and_fallbacks": "PASS",
+      "all_cohort_keys": "PASS"
+    },
+    {
+      "variant": "default",
+      "learner": "logit",
+      "fit_windows": 70,
+      "observed_prices": 29063,
+      "scorable": 29059,
+      "matched": 28202,
+      "all_thresholds_and_fallbacks": "PASS",
+      "all_cohort_keys": "PASS"
+    },
+    {
+      "variant": "round_trip",
+      "learner": "boost",
+      "fit_windows": 70,
+      "observed_prices": 29063,
+      "scorable": 29059,
+      "matched": 28202,
+      "all_thresholds_and_fallbacks": "PASS",
+      "all_cohort_keys": "PASS"
+    },
+    {
+      "variant": "round_trip",
+      "learner": "logit",
+      "fit_windows": 70,
+      "observed_prices": 29063,
+      "scorable": 29059,
+      "matched": 28202,
+      "all_thresholds_and_fallbacks": "PASS",
+      "all_cohort_keys": "PASS"
+    }
+  ],
+  "fits": 280,
+  "cohorts": [
+    28202,
+    29059
+  ],
+  "bootstrap_draws": 12000,
+  "source_sha256": "c153898abddfa5c7c1276191f2ae30564c72ce9a1810981b17699078af9f78e2",
+  "simultaneous_family": 8,
+  "all_actions_rebuilt": true,
+  "completed_logit_action_checks": "PASS",
+  "seconds": 25.48
+}

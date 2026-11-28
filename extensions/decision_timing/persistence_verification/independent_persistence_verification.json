@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "independent_refits": 280,
+  "source_training_membership_checks": 20,
+  "independent_action_rows": 1280,
+  "maximum_probability_difference": 0.0,
+  "seconds": 14.931,
+  "source": "Independent feature assembly, chronological event membership, model fits and rule evaluation; no import of persistence_check.py.",
+  "prediction_sha256": "fee09b06b9ab6414e24334fa18c6c9c5e08565d7b85eeb4043687ccbbe9d9fd8"
+}

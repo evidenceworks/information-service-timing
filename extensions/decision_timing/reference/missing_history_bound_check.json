@@ -1,0 +1,8 @@
+{
+  "first_event_observation_patterns": 243,
+  "two_quarter_observation_and_ordering_scenarios": 39366,
+  "coherent_price_outcome_completions_checked": 524288,
+  "all_first_sets_exact": true,
+  "all_global_ratios_within_outer_bounds": true,
+  "dependent_adjacent_endpoint_preserved_in_brute_force": true
+}

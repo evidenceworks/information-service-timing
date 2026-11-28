@@ -1,0 +1,1 @@
+triggers.js and time.js are unmodified from guim31/gladys-imbalance-prices, v1.0.0, commit 6721a9097c4bc3e17c8617df29feabcf99ab1efb. Apache License 2.0, as distributed in LICENSE. For the offline comparison only, the two functions used to format scene message prices are supplied locally. Neither function participates in detecting crossings.
