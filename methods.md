@@ -96,4 +96,4 @@ The [restricted-gate specification](specifications/restricted_gate_comparison.md
 
 The 160 earlier-deadline fits and 280 minute-ten persistence fits use different eligible training populations. Stored-score evaluation reuses their fitted probabilities. It estimates neither fitting uncertainty nor prospective performance, and the deadline comparison combines changes in information with changes in training populations.
 
-The [reproduction guide](documentation/reproduce.md) covers the calculations, proof checks, witness replays and numerical comparisons. The [result indexes](documentation/results_index.csv) and [supplementary index](documentation/supplementary_results_index.csv) identify their source tables.
+The [reproduction guide](documentation/reproduce.md) covers the calculations, proof checks, witness replays and numerical comparisons. The [result indexes](documentation/article-index.csv) and [supplementary index](documentation/supplement-index.csv) identify their source tables.

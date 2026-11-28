@@ -4,7 +4,7 @@
 
 [Open the notebook](https://colab.research.google.com/github/evidenceworks/information-service-timing/blob/main/notebooks/reproduce.ipynb) in a CPU runtime and select **Run all**. It retrieves the inputs automatically, verifies their checksums and evaluates the stored predictions. Full evaluation is the default: 171 numerical outputs, 56 joint-sensitivity settings and six figures. Progress shows completed analyses and elapsed time, including while longer analyses are running.
 
-Download `information_service_results.zip` when the run finishes. If the automatic download is blocked, use Colab's Files pane. The notebook uses a Git commit whose scientific manifest matches its pinned digest. The archive records that commit, the manifest digest, dependency versions and verification results.
+Download `information-service-results.zip` when the run finishes. If the automatic download is blocked, use Colab's Files pane. The notebook uses a Git commit whose scientific manifest matches its pinned digest. The archive records that commit, the manifest digest, dependency versions and verification results.
 
 ## Local evaluation
 
@@ -43,14 +43,14 @@ After the numerical evaluation, joint sensitivity and figures finish, create the
 
 ```sh
 python -B code/export_results.py --repository . --results outputs/results \
-  --output outputs/information_service_results.zip
+  --output outputs/information-service-results.zip
 ```
 
 ## Finding results
 
-The archive's `study_index.csv` maps article, supplementary and Data S1 entries to exported files and the relevant selections. `results_index.csv` lists every generated file with its original path and checksum. Results are grouped under `prices/`, `category_decisions/`, `alert_timing/`, `calendar_bounds/` and `service_choices/`. Figures are in `figures/` and logs in `diagnostics/`.
+The archive's `study-index.csv` maps article, supplementary and Data S1 entries to exported files and the relevant selections. `results-index.csv` lists every generated file with its original path and checksum. Results are grouped under `prices/`, `category-decisions/`, `alert-timing/`, `calendar-bounds/` and `service-choices/`. Figures are in `figures/` and logs in `diagnostics/`.
 
-The repository [article and Data S1 index](results_index.csv) and [supplementary index](supplementary_results_index.csv) identify the numerical sources. Figure S1 shows paired gains. Figure S2 shows the interaction I for each historical period, with seven-day and whole-month resampling intervals.
+The repository [article and Data S1 index](article-index.csv) and [supplementary index](supplement-index.csv) identify the numerical sources. Figure S1 shows paired gains. Figure S2 shows the interaction I for each historical period, with seven-day and whole-month resampling intervals.
 
 ## Source reconstruction
 
@@ -61,7 +61,7 @@ python -B extensions/source_access/reconstruct_from_snapshots.py \
   --months 2025-01:2026-10 --output-dir outputs/source_reconstruction
 ```
 
-The comparison covers 64,224 quarter-hour rows and 72 fields, including missingness. The [data dictionary](../data_dictionary.md#source-records) describes source availability and the incomplete 2024 archive. Panel reconstruction is separate from the default evaluation.
+The comparison covers 64,224 quarter-hour rows and 72 fields, including missingness. The [data dictionary](../data.md#source-records) describes source availability and the incomplete 2024 archive. Panel reconstruction is separate from the default evaluation.
 
 ## Model fitting
 
@@ -104,4 +104,4 @@ python -B extensions/operational/pilot/pilot.py --output-dir outputs/category_fi
 
 ## Historical reported results
 
-`reference/historical_native_budget_levels.csv` preserves eleven native-budget levels at their reported six-decimal precision. The compact and expanded local/augmented pairs reconcile with saved decisions. Seven initial baseline score vectors are unavailable, so those rows are reported historical results outside the 171 regenerated outputs. Their [provenance record](historical_native_budget_provenance.json) identifies the source.
+`reference/historical_native_budget_levels.csv` preserves eleven native-budget levels at their reported six-decimal precision. The compact and expanded local/augmented pairs reconcile with saved decisions. Seven initial baseline score vectors are unavailable, so those rows are reported historical results outside the 171 regenerated outputs. Their [provenance record](historical-provenance.json) identifies the source.

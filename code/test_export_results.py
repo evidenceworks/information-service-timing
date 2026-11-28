@@ -50,11 +50,11 @@ class ExportTests(unittest.TestCase):
             path.write_text('value\n1\n', encoding='utf-8')
         documentation = self.repository / 'documentation'
         documentation.mkdir()
-        (documentation / 'results_index.csv').write_text(
+        (documentation / 'article-index.csv').write_text(
             'document,display,source_file,selection,fields,units,generator,notes\n'
             'Main,Table 3,extensions/current_reference/reference/paired_contrasts.csv,policy=rank,estimate,EUR/MWh,evaluator,\n',
             encoding='utf-8')
-        (documentation / 'supplementary_results_index.csv').write_text(
+        (documentation / 'supplement-index.csv').write_text(
             'topic,section,display,source_csv,source_filter,population,metric,result_status,generator\n'
             'Historical levels,S8.4,,reference/historical_native_budget_levels.csv,all,28 455,MAE,archived,documented export\n'
             'Source rights,S9,Source licenses,third-party.md,all,sources,licenses,provenance,license notices\n',
@@ -70,7 +70,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(result['generated_files'], 5)
         with zipfile.ZipFile(self.output) as archive:
             self.assertIsNone(archive.testzip())
-            inventory = rows(archive, 'results_index.csv')
+            inventory = rows(archive, 'results-index.csv')
             self.assertEqual(len(inventory), 5)
             for row in inventory:
                 content = (self.results / row['generated_file']).read_bytes()
@@ -78,10 +78,10 @@ class ExportTests(unittest.TestCase):
                 self.assertEqual(row['sha256'], hashlib.sha256(content).hexdigest())
             indexed = {row['generated_file']: row for row in inventory}
             self.assertEqual(indexed['prices/current_reference/paired_contrasts.csv']['article'], 'Table 3')
-            self.assertEqual(indexed['source_revision.json']['file'], 'source_revision.json')
-            self.assertEqual(indexed['notebook_run.json']['file'], 'diagnostics/notebook_run.json')
-            study = rows(archive, 'study_index.csv')
-            self.assertEqual(study[0]['result_files'], 'prices/matched_tasks/paired_contrasts.csv')
+            self.assertEqual(indexed['source_revision.json']['file'], 'source-revision.json')
+            self.assertEqual(indexed['notebook_run.json']['file'], 'diagnostics/notebook-run.json')
+            study = rows(archive, 'study-index.csv')
+            self.assertEqual(study[0]['result_files'], 'prices/matched-tasks/paired-contrasts.csv')
             self.assertEqual(study[1]['availability'], 'repository sources')
             self.assertEqual(study[1]['result_files'], '')
             self.assertNotIn('reference/historical_native_budget_levels.csv', archive.namelist())
@@ -116,15 +116,36 @@ class ExportTests(unittest.TestCase):
 
     def test_current_and_earlier_display_numbers_stay_distinct(self):
         self.assertEqual(export_path('prices/original/results/Figure_2_Paired_Gains.csv'),
-                         'prices/earlier_price/Figure_S1_Paired_Gains.csv')
+                         'prices/earlier-price/paired-gains.csv')
         self.assertEqual(export_path('prices/original/results/Figure_3_Historical_Interactions.csv'),
-                         'prices/earlier_price/Figure_S2_Historical_Interactions.csv')
+                         'prices/earlier-price/historical-interactions.csv')
         self.assertEqual(export_path('figures/Figure_2_Matched_Tasks.pdf'),
-                         'figures/Figure_2_Matched_Tasks.pdf')
+                         'figures/Figure-2.pdf')
         self.assertEqual(export_path('prices/original/results/Table_2_Descriptive_Statistics.csv'),
-                         'prices/earlier_price/descriptive_statistics.csv')
+                         'prices/earlier-price/descriptive-statistics.csv')
         self.assertNotEqual(export_path('prices/original/results/Table_4_Paired_Contrasts.csv'),
                             export_path('display_tables/Table_4_Category_Screening.csv'))
+
+    def test_short_names_preserve_distinct_result_types(self):
+        expected = {
+            'figures/Figure_4_Service_Appraisal.tiff': 'figures/Figure-4.tiff',
+            'figures/Figure_4_Quality_Source.csv': 'figures/Figure-4-quality.csv',
+            'figures/Figure_3A_Source.csv': 'figures/Figure-3A-data.csv',
+            'independent_checks/independent_threshold_certificate_checks.csv':
+                'diagnostics/independent-checks/threshold-certificates.csv',
+            'calendar_quality/current_descriptive.csv': 'prices/matched-tasks/descriptive-statistics.csv',
+            'combined/combined_results.csv': 'calendar-bounds/data-quality/joint-sensitivity.csv',
+        }
+        for source, output in expected.items():
+            with self.subTest(source=source):
+                self.assertEqual(export_path(source), output)
+        self.assertEqual(len(set(expected.values())), len(expected))
+
+    def test_normalized_name_collision_is_rejected(self):
+        (self.results / 'a_b.csv').write_text('value\n1\n', encoding='utf-8')
+        (self.results / 'a-b.csv').write_text('value\n2\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'case-insensitive'):
+            self.package_fixture()
 
     def test_export_paths_work_on_windows_and_cannot_escape_archive(self):
         for name in ('../data.csv', '/data.csv', 'a/../b.csv', 'a\\b.csv',
@@ -142,9 +163,11 @@ class CompleteRunTests(unittest.TestCase):
             result = export_results(ROOT, source, output)
             originals = {path.relative_to(source).as_posix(): path for path in source.rglob('*') if path.is_file()}
             with zipfile.ZipFile(output) as archive:
-                inventory = rows(archive, 'results_index.csv')
+                inventory = rows(archive, 'results-index.csv')
                 self.assertEqual({row['generated_file'] for row in inventory}, set(originals))
                 self.assertEqual(len(inventory), len(originals))
+                self.assertTrue(all('_' not in row['file'] for row in inventory))
+                self.assertTrue(all(len(Path(row['file']).name) <= 30 for row in inventory))
                 self.assertEqual(result['archive_files'], len(originals) + 3)
                 self.assertEqual(sum(bool(row['verified_numerical_rows']) for row in inventory), 171)
                 self.assertEqual(sum(int(row['verified_numerical_rows'] or 0) for row in inventory), 1839686)
@@ -153,14 +176,14 @@ class CompleteRunTests(unittest.TestCase):
                 indexed = {row['generated_file']: row for row in inventory}
                 self.assertIn('Table S12', indexed['prices/additional_comparators/status_contrasts.csv']['supplement'])
                 self.assertIn('Figure S1', indexed['prices/original/results/Figure_2_Paired_Gains.csv']['supplement'])
-                study = rows(archive, 'study_index.csv')
+                study = rows(archive, 'study-index.csv')
                 self.assertEqual(len(study), 136)
                 for row in study:
                     for column in ('result_files', 'figure_files', 'figure_data_files'):
                         for path in filter(None, row[column].split('; ')):
                             self.assertIn(path, archive.namelist())
                 table2 = next(row for row in study if row['document'] == 'Main' and row['display'] == 'Table 2')
-                self.assertEqual(table2['result_files'], 'calendar_bounds/data_quality/descriptive_statistics.csv')
+                self.assertEqual(table2['result_files'], 'prices/matched-tasks/descriptive-statistics.csv')
                 training = [row for row in study if 'prior_default_monthly.csv' in row['source_files']]
                 self.assertTrue(training)
                 self.assertTrue(all(row['repository_only_sources'] for row in training))

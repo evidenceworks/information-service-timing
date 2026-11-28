@@ -146,7 +146,7 @@ def _safe_path(name):
     return path
 
 
-def export_path(name):
+def _layout_path(name):
     """Return the readable archive path for an unchanged generated file."""
     path = _safe_path(name)
     if name in {'verification.json', 'source_revision.json'}:
@@ -170,6 +170,67 @@ def export_path(name):
     if path.name in REPORT_NAMES:
         return 'diagnostics/' + mapped
     return mapped
+
+
+# Short display names for readers. The internal paths remain in results-index.csv.
+SHORT_NAMES = {
+    'alert_timing/Table_5_Alert_Opportunity.csv': 'alert_timing/Table-5.csv',
+    'category_decisions/Table_4_Category_Screening.csv': 'category_decisions/Table-4.csv',
+    'calendar_bounds/data_quality/descriptive_statistics.csv': 'prices/matched_tasks/descriptive-statistics.csv',
+    'calendar_bounds/coherent/witness_completions.csv.gz': 'calendar_bounds/coherent/witnesses.csv.gz',
+    'calendar_bounds/summaries/calendar_bounds.csv': 'calendar_bounds/summaries/bounds.csv',
+    'diagnostics/independent_checks/independent_threshold_certificate_checks.csv': 'diagnostics/independent_checks/threshold-certificates.csv',
+    'diagnostics/independent_checks/independent_threshold_checks.json': 'diagnostics/independent_checks/threshold-checks.json',
+    'diagnostics/independent_checks/independent_service_checks.json': 'diagnostics/independent_checks/service-checks.json',
+    'diagnostics/figures/figure_rendering.json': 'diagnostics/figures/rendering.json',
+    'prices/earlier_price/Figure_S1_Paired_Gains.csv': 'prices/earlier_price/paired-gains.csv',
+    'prices/earlier_price/Figure_S2_Historical_Interactions.csv': 'prices/earlier_price/historical-interactions.csv',
+    'prices/earlier_price/historical_rules_and_later_vintage.csv': 'prices/earlier_price/rules-and-later-vintage.csv',
+    'prices/earlier_price/current_price_common_cohort.csv': 'prices/earlier_price/current-price-cohort.csv',
+    'prices/earlier_price/historical_frontier_influence.csv': 'prices/earlier_price/frontier-influence.csv',
+    'prices/earlier_price/historical_frontier_monthly.csv': 'prices/earlier_price/frontier-monthly.csv',
+    'prices/earlier_price/reference_substitution_context.csv': 'prices/earlier_price/substitution-context.csv',
+    'prices/concentration_sensitivity/influential_day_exclusions.csv': 'prices/concentration_sensitivity/day-exclusions.csv',
+    'prices/matched_tasks/extension_block_sensitivity.csv': 'prices/matched_tasks/block-sensitivity.csv',
+    'prices/parser_sensitivity/parser_contrasts.csv': 'prices/parser_sensitivity/contrasts.csv',
+    'prices/parser_sensitivity/parser_levels.csv': 'prices/parser_sensitivity/levels.csv',
+    'prices/parser_sensitivity/parser_monthly_contrasts.csv': 'prices/parser_sensitivity/monthly-contrasts.csv',
+    'prices/parser_sensitivity/parser_penalty_boundaries.csv': 'prices/parser_sensitivity/penalty-boundaries.csv',
+    'prices/parser_sensitivity/parser_score_comparison.csv': 'prices/parser_sensitivity/score-comparison.csv',
+    'prices/retention_sensitivity/budget_levels.csv': 'prices/retention_sensitivity/levels.csv',
+    'prices/retention_sensitivity/budget_monthly.csv': 'prices/retention_sensitivity/monthly.csv',
+    'diagnostics/logs/prices/target_specific_extension.log': 'diagnostics/logs/prices/matched-tasks.log',
+    'diagnostics/logs/prices/extension_block_sensitivity.log': 'diagnostics/logs/prices/block-sensitivity.log',
+    'diagnostics/logs/prices/core_result_contract.log': 'diagnostics/logs/prices/core-checks.log',
+    'diagnostics/logs/prices/extension_result_contract.log': 'diagnostics/logs/prices/matched-task-checks.log',
+    'alert_timing/early_deadlines/r20_logit_leave_month.csv': 'alert_timing/early_deadlines/logit-r20-month-omissions.csv',
+    'alert_timing/early_deadlines/r20_logit_concentration.csv': 'alert_timing/early_deadlines/logit-r20-concentration.csv',
+    'alert_timing/early_deadlines/r20_logit_monthly.csv': 'alert_timing/early_deadlines/logit-r20-monthly.csv',
+}
+SHORT_FOLDERS = {
+    'additional_comparators': 'comparators',
+    'concentration_sensitivity': 'concentration',
+    'parser_sensitivity': 'parsing',
+    'retention_sensitivity': 'retention',
+}
+
+
+def export_path(name):
+    """Use concise names in the ZIP without renaming computational files."""
+    mapped = _layout_path(name)
+    if mapped.startswith('figures/'):
+        for number, stem in FIGURES.items():
+            if PurePosixPath(mapped).stem == stem:
+                return 'figures/Figure-' + number + PurePosixPath(mapped).suffix
+        if mapped == 'figures/Figure_4_Quality_Source.csv':
+            return 'figures/Figure-4-quality.csv'
+        match = re.fullmatch(r'figures/Figure_(S?\d+[AB]?)_Source\.csv', mapped)
+        if match:
+            return 'figures/Figure-' + match[1] + '-data.csv'
+    mapped = SHORT_NAMES.get(mapped, mapped)
+    mapped = '/'.join(SHORT_FOLDERS.get(part, part).replace('_', '-')
+                      for part in PurePosixPath(mapped).parts)
+    return _safe_path(mapped).as_posix()
 
 
 def reference_path(name, repository):
@@ -319,8 +380,8 @@ def _study_index(repository, mapping, references):
         if reference:
             by_reference.setdefault(reference, []).append(mapping[generated])
     rows, citations = [], {name: {'Main': set(), 'Supplement': set(), 'Data S1': set()} for name in mapping.values()}
-    sources = [(_csv(repository / 'documentation/results_index.csv'), False),
-               (_csv(repository / 'documentation/supplementary_results_index.csv'), True)]
+    sources = [(_csv(repository / 'documentation/article-index.csv'), False),
+               (_csv(repository / 'documentation/supplement-index.csv'), True)]
     for records, supplement in sources:
         for source in records:
             document = 'Supplement' if supplement else source['document']
@@ -379,28 +440,25 @@ def _kind(name, exported):
 
 ARCHIVE_README = """# Information-service timing: results
 
-Use `study_index.csv` to find the tables, figures and Data S1 calculations.
-It gives the files in this archive, the required selections and the corresponding
-repository sources. Training records and archived-only results remain in the repository.
-
-`results_index.csv` lists every generated file, its study references and SHA-256.
-`verification.json` records the complete numerical evaluation; `source_revision.json`
-identifies the source commit when the run was launched from Colab.
+Open `study-index.csv` to find the article, supplementary and Data S1 results.
+It lists the relevant files, selections and repository sources.
 
 | Folder | Contents |
 |---|---|
-| `figures/` | Six figures in PDF, SVG, PNG and TIFF, with their numerical sources |
-| `prices/` | Matched price tasks, earlier price analyses and sensitivity results |
-| `category_decisions/` | Category choices and comparisons |
-| `alert_timing/` | Event histories, timing rules, persistence and early deadlines |
-| `calendar_bounds/` | Attainable bounds, witnesses, data quality and joint sensitivity |
-| `service_choices/` | Service comparisons and cost frontiers |
-| `diagnostics/` | Detailed checks, execution logs and runtime information |
+| `figures/` | Six figures and their numerical sources |
+| `prices/` | Price screening and sensitivity results |
+| `category-decisions/` | Category choices and comparisons |
+| `alert-timing/` | Event histories, timing rules and persistence |
+| `calendar-bounds/` | Bounds, witnesses and quality sensitivity |
+| `service-choices/` | Service comparisons and cost frontiers |
+| `diagnostics/` | Checks, logs and runtime information |
 
-The complete run verifies 171 numerical files and 56 joint sensitivity settings.
-Figure data are selections or transformations of the verified reference tables.
-All generated files are preserved without changing their contents. The
-`generated_file` column records the paths used by the programs and their reports.
+`verification.json` reports the numerical checks; `source-revision.json` identifies
+the source revision. `results-index.csv` records each file's checksum and its
+original computational path (`generated_file`).
+
+Training records and historical results that are not regenerated remain in the
+repository. The study index identifies these sources.
 """
 
 
@@ -414,7 +472,7 @@ def export_results(repository, results, output):
         raise ValueError('Results must contain regular files, not symlinks')
     files = {path.relative_to(results).as_posix(): path for path in paths if path.is_file()}
     mapping = {name: export_path(name) for name in files}
-    reserved = {'readme.md', 'results_index.csv', 'study_index.csv'}
+    reserved = {'readme.md', 'results-index.csv', 'study-index.csv'}
     destinations = [name.casefold() for name in mapping.values()]
     if len(set(destinations)) != len(destinations) or reserved.intersection(destinations):
         raise ValueError('Archive paths collide, including case-insensitive names')
@@ -438,8 +496,8 @@ def export_results(repository, results, output):
     inventory.sort(key=lambda row: row['file'])
     additions = {
         'README.md': ARCHIVE_README.encode('utf-8'),
-        'results_index.csv': _csv_bytes(inventory, list(inventory[0])),
-        'study_index.csv': _csv_bytes(study, list(study[0])),
+        'results-index.csv': _csv_bytes(inventory, list(inventory[0])),
+        'study-index.csv': _csv_bytes(study, list(study[0])),
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary = tempfile.mkstemp(prefix='.' + output.name + '.', suffix='.tmp', dir=output.parent)
