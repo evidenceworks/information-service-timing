@@ -163,6 +163,9 @@ def reproduce(output, refit=False, rebuild_panel=False):
         '--output', output / 'calendar_quality/table_s63.csv')
     compare('calendar_quality', QUALITY / 'reference')
     for reference in (QUALITY / 'reference').iterdir():
+        # Descriptive statistics are compared numerically above.
+        if reference.name == 'current_descriptive.csv':
+            continue
         if (output / 'calendar_quality' / reference.name).read_bytes() != reference.read_bytes():
             raise ValueError('Calendar quality output differs: ' + reference.name)
 
